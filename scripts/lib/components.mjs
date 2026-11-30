@@ -1,7 +1,7 @@
 // Reusable page parts: layout, header, footer, breadcrumbs, product cards, enquiry form.
 import { esc, kesc, html, ph, czk, typeset } from './util.mjs';
 import { sale, effectivePrice, isListed, formatPrague, utcToPrague } from './catalog.mjs';
-import { keep, tx, getLang, productText, translateHtml, currentDict, currentReport, LANGS, LANG_NAMES, OG_LOCALE } from './i18n.mjs';
+import { keep, tx, tt, stripMarks, getLang, productText, translateHtml, currentDict, currentReport, LANGS, LANG_NAMES, OG_LOCALE } from './i18n.mjs';
 
 const INFO = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
 export const CHECK = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -180,7 +180,8 @@ export function breadcrumbs(c, trail) {
   const ld = c.absUrl && {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: items.map(([path, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: c.absUrl(path) })),
+    // structured data is not translated after rendering, so names are translated here
+    itemListElement: items.map(([path, name], i) => ({ '@type': 'ListItem', position: i + 1, name: stripMarks(tt(stripMarks(name))), item: c.absUrl(path) })),
   };
   return html`<nav class="breadcrumbs" aria-label="Drobečková navigace"><ol>
     ${items.map(([path, name], i) =>
@@ -378,14 +379,20 @@ export function finish(src) {
 
 export function layout(c, { title, description, body, head = '', scripts = [], bodyClass = '', ogImage }) {
   const lang = getLang();
-  const fullTitle = c.page.path === '' ? title : `${title} | ${keep(c.site.name)}`;
-  const own = c.pagePath ?? c.page.path;
-  const canonical = c.absUrl && !c.page.noindex ? c.absUrl(own) : null;
-  // hreflang alternates only with a real production address (site.json baseUrl)
-  const alternates = canonical && c.langPath ? LANGS.map((l) => html`<link rel="alternate" hreflang="${l}" href="${c.absUrl(c.langPath(l))}">
-`).join('') + html`<link rel="alternate" hreflang="x-default" href="${c.absUrl(c.langPath('cs'))}">
-` : '';
+  // "Brand | page description" on every page
+  const fullTitle = `${keep(c.site.name)} | ${title}`;
+  // Canonical, hreflang and og:url come from the build (production origin + route map): absent in
+  // preview builds and until data/site.json baseUrl is set. noindex pages have none of them.
+  const canonical = c.canonical || null;
+  const alternates = canonical && c.alternates?.length > 1
+    ? c.alternates.map((a) => html`<link rel="alternate" hreflang="${a.lang}" href="${esc(a.href)}">
+`).join('') + (c.xDefault ? html`<link rel="alternate" hreflang="x-default" href="${esc(c.xDefault)}">
+` : '')
+    : '';
+  const ogAlt = canonical ? (c.alternates || []).filter((a) => a.lang !== lang).map((a) => html`<meta property="og:locale:alternate" content="${OG_LOCALE[a.lang]}">
+`).join('') : '';
   const og = ogImage && (/^https?:\/\//.test(ogImage) ? ogImage : c.absUrl ? c.absUrl(ogImage) : null);
+  const noindex = c.noindex ?? c.page.noindex;
   return finish(html`<!doctype html>
 <html lang="${lang}">
 <head>
@@ -393,15 +400,16 @@ export function layout(c, { title, description, body, head = '', scripts = [], b
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
-${c.page.noindex && '<meta name="robots" content="noindex">\n'}${canonical && html`<link rel="canonical" href="${canonical}">\n`}${alternates}<meta property="og:type" content="website">
+${noindex && '<meta name="robots" content="noindex">\n'}${canonical && html`<link rel="canonical" href="${esc(canonical)}">\n`}${alternates}<meta property="og:type" content="website">
+<meta property="og:site_name" content="${kesc(c.site.name)}">
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:locale" content="${OG_LOCALE[lang]}">
-${canonical && html`<meta property="og:url" content="${canonical}">\n`}${og && html`<meta property="og:image" content="${og}">\n`}<meta name="theme-color" content="${c.page.path === '' ? '#f3f7f5' : '#fbfcf9'}">
+${ogAlt}${canonical && html`<meta property="og:url" content="${esc(canonical)}">\n`}${og && html`<meta property="og:image" content="${esc(og)}">\n`}<meta name="theme-color" content="${c.page.path === '' ? '#f3f7f5' : '#fbfcf9'}">
 <link rel="icon" href="${c.url('assets/img/favicon.svg')}" type="image/svg+xml">
 <link rel="stylesheet" href="${c.url('assets/fonts/fonts.css')}">
 <link rel="stylesheet" href="${c.url('assets/css/site.css')}">
-${head}${c.headScript || ''}<script>document.documentElement.classList.add('js')</script>${lang !== 'cs' && html`\n<script src="${c.url(`assets/js/i18n/${lang}.js`)}"></script>`}${c.proto && '\n' + c.proto.head(c)}
+${head}<script>document.documentElement.classList.add('js')</script>${lang !== 'cs' && html`\n<script src="${c.url(`assets/js/i18n/${lang}.js`)}"></script>`}${c.proto && '\n' + c.proto.head(c)}
 </head>
 <body class="${['has-backdrop', bodyClass].filter(Boolean).join(' ')}">
 <div class="home-backdrop" aria-hidden="true"></div>

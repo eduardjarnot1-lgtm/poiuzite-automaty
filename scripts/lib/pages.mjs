@@ -6,7 +6,7 @@ import {
 } from './components.mjs';
 import { isListed, recommended, sale, effectivePrice, discountState, SORTS } from './catalog.mjs';
 import * as guideRules from './guide.mjs';
-import { keep, tx, tt, getLang, productText } from './i18n.mjs';
+import { keep, tx, tt, getLang, productText, stripMarks } from './i18n.mjs';
 
 // Listings show published machines that are not sold (drafts, hidden, deleted and sold ones never
 // appear), in the recommended order: featured first, then the order saved in the admin, then
@@ -136,7 +136,7 @@ export function home(c) {
   const img = hero?.images[0];
   const heroPhotos = c.site.home?.heroPhotos || [];
   return {
-    title: `${c.site.name} | Použité a repasované prodejní automaty`,
+    title: 'Použité a repasované prodejní automaty',
     description: 'Prodej nápojových, spirálových, karuselových a dalších automatů po kompletní repasi s roční zárukou.',
     head: heroPhotos.length >= 3 ? html`<link rel="preload" as="image" href="${mediaUrl(c, heroPhotos[0].src)}">\n` : img ? html`<link rel="preload" as="image" href="${mediaUrl(c, img.src)}">\n` : '',
     bodyClass: 'is-home',
@@ -407,7 +407,7 @@ export function product(c, p) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: p.name,
-    description: p.summary,
+    description: stripMarks(productText(p, 'summary').value || ''),
     ...(p.manufacturer && { brand: { '@type': 'Brand', name: p.manufacturer } }),
     ...(p.model && { model: p.model }),
     ...(p.images.some((i) => !i.illustrative) && { image: p.images.filter((i) => !i.illustrative).map((i) => mediaUrl({ url: c.absUrl }, i.src)) }),
@@ -425,7 +425,8 @@ export function product(c, p) {
   ].filter(([, v]) => v);
 
   return {
-    title: [keep(p.name), keep(maker)].filter(Boolean).join(' – '),
+    // "Rhea Lazio – Instantní nápoje": the machine and its category, in the page's language
+    title: `${keep(p.name)} – ${tx(cat.name)}`,
     description: (p.placeholder ? 'Vzorová položka katalogu. ' : '') + `${keep(p.name)}${maker ? ` (${keep(maker)})` : ''}: ${summaryPlain(p)} Technické parametry, stav a poptávka.`,
     scripts: p.images.length > 1 ? ['assets/js/gallery.js'] : [],
     ogImage: p.images[0]?.src,
