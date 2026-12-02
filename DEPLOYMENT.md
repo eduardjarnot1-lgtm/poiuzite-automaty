@@ -1,0 +1,129 @@
+# Language addresses, search metadata and deployment
+
+Status 2026-11-30. Hosting: **Netlify** (chosen by the owner). Production domain: **still pending**.
+
+## What is still needed
+
+| Needed | Where it goes | Until then |
+|---|---|---|
+| Production domain, exactly as it should be indexed (e.g. `https://www.domain.cz` or `https://domain.cz`) | `data/site.json` → `"baseUrl"` (the only place) | No canonical, hreflang, `og:url`, absolute structured-data URLs or `sitemap.xml`; the build prints `PENDING`, `--strict` fails |
+| Custom domain added in Netlify (Domain management), the other host form (www / bare) redirecting to it, HTTPS certificate | Netlify dashboard + DNS | Not done here: no domain bought, no DNS change, nothing deployed |
+
+The build refuses preview or local hosts as the origin (claude.ai, claudeusercontent.com,
+localhost, `*.netlify.app`, `*.pages.dev`), so a temporary address can never end up in canonical,
+hreflang or the sitemap.
+
+## Address structure
+
+Czech addresses are unchanged. German pages live under `/de/`, Slovak under `/sk/`, with translated
+descriptive parts. Brand and model names (product slugs) and all catalogue ids stay the same.
+
+| Page | cs | de | sk |
+|---|---|---|---|
+| Home | `/` | `/de/` | `/sk/` |
+| Catalogue | `/automaty/` | `/de/gebrauchte-automaten/` | `/sk/pouzite-automaty/` |
+| Category (example) | `/automaty/instantni-kavove-automaty/` | `/de/gebrauchte-automaten/automaten-fuer-instantgetraenke/` | `/sk/pouzite-automaty/automaty-na-instantne-napoje/` |
+| Product (example) | `/automaty/instantni-kavove-automaty/rhea-lazio/` | `/de/gebrauchte-automaten/automaten-fuer-instantgetraenke/rhea-lazio/` | `/sk/pouzite-automaty/automaty-na-instantne-napoje/rhea-lazio/` |
+| Refurbishment (service) | `/repasovane-automaty/` | `/de/generalueberholte-automaten/` | `/sk/repasovane-automaty/` |
+| Spare parts | `/nahradni-dily/` | `/de/ersatzteile/` | `/sk/nahradne-diely/` |
+| Service and repairs | `/servis/` | `/de/service/` | `/sk/servis/` |
+| References | `/realizace/` | `/de/referenzen/` | `/sk/realizacie/` |
+| About | `/o-nas/` | `/de/ueber-uns/` | `/sk/o-nas/` |
+| Contact | `/kontakt/` | `/de/kontakt/` | `/sk/kontakt/` |
+| Selection guide | `/pruvodce-vyberem/` | `/de/auswahlhilfe/` | `/sk/sprievodca-vyberom/` |
+| Thank-you (noindex) | `/dekujeme/` | `/de/danke/` | `/sk/dakujeme/` |
+| Terms (draft, noindex) | `/obchodni-podminky/` | `/de/geschaeftsbedingungen/` | `/sk/obchodne-podmienky/` |
+| Complaints (draft, noindex) | `/reklamace-a-odstoupeni/` | `/de/reklamation-und-ruecktritt/` | `/sk/reklamacie-a-odstupenie/` |
+| Privacy (draft, noindex) | `/ochrana-osobnich-udaju/` | `/de/datenschutz/` | `/sk/ochrana-osobnych-udajov/` |
+| Cookies (draft, noindex) | `/cookies/` | `/de/cookies/` | `/sk/cookies/` |
+
+Category addresses: `napojove-automaty` = `getraenkeautomaten` / `napojove-automaty`,
+`automaty-na-zrnkovou-kavu` = `automaten-fuer-bohnenkaffee` / `automaty-na-zrnkovu-kavu`,
+`spiralove-automaty` = `spiralautomaten` / `spiralove-automaty`, `karuselove-automaty` =
+`karussellautomaten` / `karuselove-automaty`, `ostatni-prodejni-automaty` =
+`weitere-verkaufsautomaten` / `ostatne-predajne-automaty`, `mincovniky` = `muenzpruefer` /
+`mincovniky`, `platebni-terminaly` = `zahlungsterminals` / `platobne-terminaly`.
+
+Bistro 24 links are unchanged and point to bistro24.eu exactly as before (no invented translated
+addresses on that site). The 404 page and the admin prototype exist only in Czech.
+
+## How it works
+
+- **Route map** `data/routes.json`: page id → cs/de/sk address; category id → de/sk address. The
+  build validates it (every page and category in every language, lowercase-with-hyphens, no
+  duplicates). Products: `<catalogue>/<category>/<product slug>/`.
+- **Links** `scripts/lib/routes.mjs`: templates keep linking to Czech addresses;
+  `localize()` turns each into the address in the page's language. Navigation, breadcrumbs,
+  product and category cards, the language switch, enquiry links, form actions and the guide's
+  result links all go through it. An address without a route fails the build.
+- **Canonical**: every indexable page gets one absolute, self-referencing canonical
+  (`https://<origin>/<final address>/`, trailing slash). German and Slovak pages canonicalise to
+  themselves. noindex pages (thank-you, draft legal pages, 404) have none. Filter and sort variants
+  (`?druh=…&razeni=…`) are the same page and canonicalise to the address without the query; they are
+  never in the sitemap and are not blocked.
+- **hreflang**: for each set of equivalent indexable pages, reciprocal `cs`, `de`, `sk` links
+  including the page itself, plus `x-default` = the Czech equivalent of that page (not the
+  homepage). A language version is left out of the set (and marked noindex) when it is not a real
+  translation: today this applies to a product whose description translation is missing or older
+  than the Czech text.
+- **Titles**: `Použité automaty | <page description>` in the page's language; product pages
+  `Použité automaty | <machine name> – <category>`. Meta descriptions, `og:title`, `og:description`,
+  `og:locale` (+ `og:locale:alternate`), `og:url`, `og:image` and JSON-LD breadcrumbs follow the page
+  language and final address.
+- **Delivered HTML**: every language version is a static HTML file with its content, `lang`,
+  title and metadata in the HTML. No language redirect by preference, IP or browser language;
+  the earlier "remember my language on the Czech homepage" redirect was removed, so an explicit
+  address always shows its language. The language switch is a plain link to the equivalent page;
+  JavaScript only adds the query, the position and typed form values.
+- **Sitemap** `sitemap.xml`: final canonical URLs of indexable pages in all three languages, each
+  with its `xhtml:link` alternates. No `lastmod` (no reliable modification dates for every page).
+  Excludes admin, previews, thank-you pages, draft legal pages, deleted/draft/hidden machines,
+  filter combinations and guide answers.
+- **robots.txt**: `Allow: /` and `Sitemap: https://<origin>/sitemap.xml`.
+- **Previews**: Netlify deploy previews and branch deploys (`netlify.toml` contexts →
+  `SITE_ENV=preview`), `--prototype` and `--offline` builds: every page `noindex`, an
+  `X-Robots-Tag: noindex` header via `_headers`, no canonical, hreflang or sitemap. Crawling is
+  not blocked, so search engines can read the noindex.
+
+## Redirects and 404 (Netlify)
+
+`node scripts/build.mjs` writes `dist/_redirects`:
+
+- 57 permanent (301) redirects from the earlier German and Slovak addresses that used Czech slugs
+  (e.g. `/de/automaty/` → `/de/gebrauchte-automaten/`; addresses that did not change, such as
+  `/sk/o-nas/`, have no rule) straight to the
+  final address. Netlify passes the query string on and matches with or without the trailing slash.
+- `/cs` and `/cs/*` → the Czech address (301).
+- No catch-all: unknown addresses get Netlify's `404.html` with a real 404 status. The 404 page
+  links to the catalogue, contact and the German and Slovak homepages.
+- More old addresses can be added in `routes.json` → `legacy` (`"old/path/": "de:page:contact"`).
+- Assets use relative paths, so they load at every depth; the 404 page uses root-absolute paths.
+
+These redirects and status codes are prepared, not yet observed live: the preview artifact cannot
+run server redirects or return status codes.
+
+## Checks
+
+| Command | What |
+|---|---|
+| `node scripts/seo-check.mjs` | Builds with a test origin (`https://www.example.com`, check only) and a preview build; checks route map, html lang, canonical, reciprocal hreflang + x-default, titles/descriptions, single origin, sitemap, robots, redirects (no chains, loops or redirected real pages), preview noindex |
+| `node scripts/check.mjs` | Every internal link, anchor, title, description, h1 and alt text |
+| `node scripts/i18n-check.mjs` | Missing German/Slovak texts and placeholders |
+| `node --test scripts/test/*.test.mjs` | Unit tests |
+
+## After deployment (Google Search Console)
+
+1. Set `baseUrl` in `data/site.json`, deploy to production, confirm the custom domain serves HTTPS
+   and the other host form (www / bare) and `*.netlify.app` redirect to it.
+2. Spot-check live: `curl -I https://<domain>/de/automaty/` → `301` to `/de/gebrauchte-automaten/`;
+   `curl -I https://<domain>/nic-takoveho/` → `404`; `/sitemap.xml` and `/robots.txt` → `200`.
+3. Add a Domain property in Search Console (DNS TXT verification), then submit
+   `https://<domain>/sitemap.xml` under Sitemaps.
+4. URL Inspection → "Test live URL" for `/`, `/de/`, `/sk/`, one category and one product in each
+   language: check "User-declared canonical" equals the page, the page is indexable, and request
+   indexing for the main pages.
+5. After a few days: Pages report (indexed / excluded reasons), Sitemaps report (discovered URLs).
+   Google decides what to index and may show other titles or descriptions; nothing here guarantees
+   indexing or rankings.
+6. When the legal pages become final (`legal.status`), they become indexable and enter the sitemap
+   automatically on the next build.
