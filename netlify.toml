@@ -6,6 +6,19 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# Only the production deploy (the custom domain) may be indexed. Deploy previews and branch
+# deploys build with every page noindex, an X-Robots-Tag: noindex header (dist/_headers) and no
+# canonical, hreflang or sitemap. The production origin itself is data/site.json "baseUrl".
+# Redirects (301) and the 404 page come from the build: dist/_redirects and dist/404.html.
+[context.production.environment]
+  SITE_ENV = "production"
+
+[context.deploy-preview.environment]
+  SITE_ENV = "preview"
+
+[context.branch-deploy.environment]
+  SITE_ENV = "preview"
+
 [[headers]]
   for = "/assets/*"
   [headers.values]
