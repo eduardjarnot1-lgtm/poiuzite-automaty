@@ -401,6 +401,7 @@ export function layout(c, { title, description, body, head = '', scripts = [], b
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
+${canonical && c.page.path === '' && c.site.googleSiteVerification && html`<meta name="google-site-verification" content="${esc(c.site.googleSiteVerification)}">\n`}
 ${noindex && '<meta name="robots" content="noindex">\n'}${canonical && html`<link rel="canonical" href="${esc(canonical)}">\n`}${alternates}<meta property="og:type" content="website">
 <meta property="og:site_name" content="${kesc(c.site.name)}">
 <meta property="og:title" content="${esc(fullTitle)}">

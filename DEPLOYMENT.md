@@ -1,13 +1,19 @@
 # Language addresses, search metadata and deployment
 
-Status 2026-11-30. Hosting: **Netlify** (chosen by the owner). Production domain: **still pending**.
+Status 2026-12-02. Hosting: **Netlify**. Production domain: **https://vendoplus.eu** (HTTPS verified).
+The production origin is configured in `data/site.json`; it enables canonical, hreflang,
+Open Graph URLs, structured-data URLs and `https://vendoplus.eu/sitemap.xml` (84 indexable URLs).
+Google Search Console verification uses the public `googleSiteVerification` value in the same
+configuration. The homepage template includes the tag only in production builds. Keep the tag
+after verification so ownership can be rechecked. The URL-prefix property covers all paths,
+including `/de/` and `/sk/`. The separate Domain property remains unverified until DNS verification.
 
-## What is still needed
+## Production setup reference
 
-| Needed | Where it goes | Until then |
+| Setting | Where it goes | Current value |
 |---|---|---|
-| Production domain, exactly as it should be indexed (e.g. `https://www.domain.cz` or `https://domain.cz`) | `data/site.json` → `"baseUrl"` (the only place) | No canonical, hreflang, `og:url`, absolute structured-data URLs or `sitemap.xml`; the build prints `PENDING`, `--strict` fails |
-| Custom domain added in Netlify (Domain management), the other host form (www / bare) redirecting to it, HTTPS certificate | Netlify dashboard + DNS | Not done here: no domain bought, no DNS change, nothing deployed |
+| Production origin | `data/site.json` → `"baseUrl"` (the only place) | `https://vendoplus.eu` |
+| Custom domain and HTTPS certificate | Netlify dashboard + DNS | Apex primary domain; www configured to redirect to primary |
 
 The build refuses preview or local hosts as the origin (claude.ai, claudeusercontent.com,
 localhost, `*.netlify.app`, `*.pages.dev`), so a temporary address can never end up in canonical,
