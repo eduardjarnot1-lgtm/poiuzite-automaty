@@ -3,10 +3,9 @@
 // address (?…), the place on the page (#…) and what they typed into forms. Form values travel in
 // sessionStorage for the moment of the switch and are deleted as soon as the new page reads them;
 // nothing is submitted and no workflow is reset.
-// An explicit choice is remembered in localStorage ("pa-lang", the language code only); it is used
-// only when someone comes back to the bare Czech homepage from elsewhere (see build.mjs).
+// Nothing is remembered between visits: the address alone decides the language, so a link to any
+// language version always opens in that language (no redirects by preference, IP or browser).
 (() => {
-  const PREF = 'pa-lang';
   const CARRY = 'pa-lang-carry';
   const lang = document.documentElement.lang || 'cs';
   const SAID = { cs: 'Stránka je teď v češtině.', de: 'Die Seite ist jetzt auf Deutsch.', sk: 'Stránka je teraz v slovenčine.' };
@@ -44,7 +43,6 @@
     const to = new URL(a.href, location.href);
     to.search = location.search;
     to.hash = location.hash;
-    try { localStorage.setItem(PREF, a.dataset.lang); } catch (err) { /* not remembered */ }
     try {
       sessionStorage.setItem(CARRY, JSON.stringify({ to: to.pathname, forms: collect(), y: location.hash ? null : Math.round(window.scrollY) }));
     } catch (err) { /* values stay behind */ }

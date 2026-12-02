@@ -365,5 +365,11 @@
  "Zobrazeno {0} z {1} automatů": "Zobrazené: {0} z {1} automatov",
  "{0} automat": "{0} automat",
  "{0} automaty": "{0} automaty",
- "{0} automatů": "{0} automatov"
+ "{0} automatů": "{0} automatov",
+ "Stravování ve firmách": "Stravovanie vo firmách",
+ "Řešíte také stravování zaměstnanců?": "Riešite aj stravovanie zamestnancov?",
+ "Prohlédněte si řešení výdeje chlazených a mražených jídel pro firmy a nepřetržité provozy.": "Pozrite si riešenia výdaja chladených a mrazených jedál pre firmy a nepretržité prevádzky.",
+ "Prohlédnout možnosti stravování <1>↗</1><2> (otevře se v nové kartě)</2>": "Pozrieť možnosti stravovania <1>↗</1><2> (otvorí sa na novej karte, stránka je v češtine)</2>",
+ "stravovaciautomaty.cz": "stravovaciautomaty.cz · stránka v češtine",
+ "Firemní stravování — <1/> <2>↗</2><3> (otevře se v nové kartě)</3>": "Firemné stravovanie — <1/> <2>↗</2><3> (otvorí sa na novej karte, stránka je v češtine)</3>"
 }

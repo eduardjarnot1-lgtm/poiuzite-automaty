@@ -313,7 +313,6 @@ ${sec('web', 'Co web ukládá', html`
   <tbody>
     <tr><td>Žádné cookies</td><td>–</td><td>Web nenastavuje žádné cookies.</td><td>–</td><td>Není potřeba</td></tr>
     <tr><td translate="no">pouzite-automaty:pruvodce (sessionStorage)</td><td>Náš web</td><td>Zapamatuje vybrané odpovědi v průvodci výběrem automatu, abyste je neztratili při otevření detailu automatu. Neobsahuje kontaktní údaje ani text, který napíšete.</td><td>Do zavření karty nebo do stisknutí „Začít znovu“</td><td>Není potřeba (nezbytné pro vyžádanou funkci)</td></tr>
-    <tr><td translate="no">pa-lang (localStorage)</td><td>Náš web</td><td>Zapamatuje jazyk webu, který jste sami zvolili v přepínači jazyků (jen kód jazyka, například „de“). Použije se jen tehdy, když přijdete na českou úvodní stránku z jiného webu nebo ze záložky. Odkaz na konkrétní jazykovou verzi má vždy přednost.</td><td>Do smazání v prohlížeči nebo do další volby jazyka</td><td>Není potřeba (nezbytné pro vyžádanou funkci)</td></tr>
     <tr><td translate="no">pa-lang-carry (sessionStorage)</td><td>Náš web</td><td>Při přepnutí jazyka přenese na stejnou stránku v novém jazyce to, co máte rozepsané ve formuláři. Nová stránka údaje hned načte a smaže. Nic se tím neodesílá.</td><td>Jen okamžik přepnutí, nejdéle do zavření karty</td><td>Není potřeba (nezbytné pro vyžádanou funkci)</td></tr>
     <tr><td>Žádné IndexedDB</td><td>–</td><td>Jinak web nic neukládá. Formulář se odešle jen po stisknutí tlačítka.</td><td>–</td><td>Není potřeba</td></tr>
   </tbody>

@@ -92,5 +92,11 @@
     "url": "https://bistro24.eu/",
     "machinesUrl": "https://bistro24.eu/",
     "domain": "bistro24.eu"
+  },
+  "catering": {
+    "_note": "Stravovací automaty: výdej chlazených a mražených jídel pro firmy a nepřetržité provozy (zadání 2026-12-02). Web je jen česky. Nepopisovat jako katalog použitých automatů ani tvrdit, že jsou všechny nové.",
+    "name": "Stravovací automaty",
+    "url": "https://www.stravovaciautomaty.cz/",
+    "domain": "stravovaciautomaty.cz"
   }
 }

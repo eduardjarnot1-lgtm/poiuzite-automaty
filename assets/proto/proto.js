@@ -9,6 +9,7 @@ import seed from './seed.js';
 import { html, esc, linker } from './lib/util.js';
 import { header, productCard, priceSlot, conditionBadge, finish } from './lib/components.js';
 import { setLang, langPrefix, isShared, tt, stripMarks } from './lib/i18n.js';
+import { createRouter } from './lib/routes.js';
 import * as pages from './lib/pages.js';
 import { isVisible, nextBoundary, statusOf } from './lib/catalog.js';
 import { createLocalStore, isStoredPhoto, KEY } from './store.js';
@@ -23,7 +24,9 @@ const route = JSON.parse(document.getElementById('proto-route').textContent);
 const lang = route.lang || 'cs';
 setLang(lang, lang === 'cs' ? null : window.PAi18n?.dict);
 const rawUrl = linker(route.path, route.absolute, route.explicitIndex);
-const url = (target = '') => rawUrl(isShared(target) ? target : langPrefix(lang) + target);
+// templates link to Czech addresses; the route map gives the address in this page's language
+const router = createRouter(seed.routes);
+const url = (target = '') => rawUrl(router.localize(target, lang));
 const seedById = new Map(seed.products.map((p) => [p.id, p]));
 
 // Machines whose page was built keep their URL; added ones (or ones moved to another category or
@@ -51,7 +54,9 @@ const context = (state, photos, extra = {}) => ({
   products: state.products.filter((p) => !p.deletedAt).map((p) => withPath(withPhotos(p, photos))),
   order: state.order,
   catOrder: state.catOrder,
-  page: { ...route, path: route.path.slice(langPrefix(lang).length) },
+  page: { ...route, path: route.logicalPath ?? route.path.slice(langPrefix(lang).length) },
+  pagePath: route.path,
+  logicalPath: route.logicalPath,
   lang,
   url,
   absUrl: null,
