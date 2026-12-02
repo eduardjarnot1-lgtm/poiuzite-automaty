@@ -2,7 +2,8 @@
   "name": "Použité automaty",
   "logoText": "použité automaty",
   "tagline": "Prodej repasovaných automatů, servis a náhradní díly.",
-  "baseUrl": "",
+  "baseUrl": "https://vendoplus.eu",
+  "googleSiteVerification": "iri_sCItR5IHmYMvhdy56_89IYQp_GK5iXEFefaeds8",
   "contact": {
     "phone": "+420 773 881 333",
     "email": "info@stravovaciautomaty.cz",
