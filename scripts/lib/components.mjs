@@ -125,6 +125,7 @@ export function footer(c) {
       ${logo(c)}
       <p>${esc(c.site.tagline)}</p>
       ${c.site.related && html`<p class="footer-related"><a href="${esc(c.site.related.machinesUrl)}" target="_blank" rel="noopener noreferrer"><span class="footer-related-label">Nové automaty</span><span class="footer-related-name">${esc(c.site.related.name)} <span aria-hidden="true">↗</span></span>${NEW_TAB}</a></p>`}
+      ${c.site.catering && html`<p class="footer-catering"><a href="${esc(c.site.catering.url)}" target="_blank" rel="noopener noreferrer">Firemní stravování — ${kesc(c.site.catering.name)} <span aria-hidden="true">↗</span>${NEW_TAB}</a></p>`}
     </div>
     <nav aria-label="Druhy automatů">
       <h2 class="footer-title">Nabídka automatů</h2>
@@ -455,6 +456,30 @@ export function relatedPromo(c) {
           <li>Výdejní boxové systémy</li>
           <li>Prodej, pronájem a servis</li>
         </ul>
+      </div>
+    </div>
+  </div>
+</section>`;
+}
+
+// Stravovací automaty: workplace catering (chilled and frozen meal dispensing). A small, light
+// secondary pointer after the Bistro 24 window: text only, one link, nothing is passed on.
+const CATERING_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12.2" cy="12" r="4.2"/><path d="M3 3v4.5a1.75 1.75 0 0 0 3.5 0V3M4.75 3v18M21 21V3c-1.8.9-2.8 2.8-2.8 5.5V13H21"/></svg>';
+export function cateringPromo(c) {
+  const r = c.site.catering;
+  if (!r) return '';
+  return html`<section class="section section-tight catering-wrap" aria-labelledby="catering-title">
+  <div class="wrap">
+    <div class="catering">
+      <span class="catering-icon">${CATERING_ICON}</span>
+      <div class="catering-text">
+        <p class="catering-eyebrow">Stravování ve firmách</p>
+        <h2 id="catering-title">Řešíte také stravování zaměstnanců?</h2>
+        <p class="catering-lead">Prohlédněte si řešení výdeje chlazených a mražených jídel pro firmy a nepřetržité provozy.</p>
+      </div>
+      <div class="catering-action">
+        <a class="catering-cta" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Prohlédnout možnosti stravování <span aria-hidden="true">↗</span>${NEW_TAB}</a>
+        <p class="catering-dest">${esc(r.domain)}</p>
       </div>
     </div>
   </div>

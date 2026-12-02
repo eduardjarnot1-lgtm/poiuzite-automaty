@@ -2,7 +2,7 @@
 import { esc, kesc, html, ph, plural } from './util.mjs';
 import {
   ARROW, CHECK, INFO, NEW_TAB, SERVICE_NAV, breadcrumbs, productCard, productPath, productImage, priceText, makerLine,
-  conditionBadge, filledSpecs, enquiryForm, phoneLink, emailLink, photoNote, photoNoteText, mediaUrl, ctaBand, priceSlot, nowOf, relatedPromo, summaryHtml, summaryPlain, czechOnlyNote,
+  conditionBadge, filledSpecs, enquiryForm, phoneLink, emailLink, photoNote, photoNoteText, mediaUrl, ctaBand, priceSlot, nowOf, relatedPromo, cateringPromo, summaryHtml, summaryPlain, czechOnlyNote,
 } from './components.mjs';
 import { isListed, recommended, sale, effectivePrice, discountState, SORTS } from './catalog.mjs';
 import * as guideRules from './guide.mjs';
@@ -181,6 +181,7 @@ export function home(c) {
 </section>
 
 ${relatedPromo(c)}
+${cateringPromo(c)}
 
 ${onRequest.length > 0 && html`<section class="section section-alt" id="na-dotaz" aria-labelledby="ask-title">
   <div class="wrap">
