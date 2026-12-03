@@ -1,12 +1,26 @@
 # Language addresses, search metadata and deployment
 
-Status 2026-12-02. Hosting: **Netlify**. Production domain: **https://vendoplus.eu** (HTTPS verified).
+Status 2026-12-03. Hosting: **Netlify**. Production domain: **https://vendoplus.eu** (HTTPS verified).
 The production origin is configured in `data/site.json`; it enables canonical, hreflang,
 Open Graph URLs, structured-data URLs and `https://vendoplus.eu/sitemap.xml` (84 indexable URLs).
 Google Search Console verification uses the public `googleSiteVerification` value in the same
 configuration. The homepage template includes the tag only in production builds. Keep the tag
 after verification so ownership can be rechecked. The URL-prefix property covers all paths,
 including `/de/` and `/sk/`. The separate Domain property remains unverified until DNS verification.
+
+## Brand identity and AI-search content
+
+`data/site.json` names the website Vendoplus, distinct from its operator Ing. Jan Petr. The name
+is visible in the logo, homepage and footer and matches Open Graph. The production root homepage
+emits one `WebSite` identity with the site URL, brand and the known individual publisher. Language
+subdirectories are versions of the same website, not separate businesses. Preview builds emit none.
+
+`data/buying-answers.json` holds cs/de/sk buying questions and factual company introductions.
+Questions are rendered as native keyboard-accessible details in the initial homepage HTML, with
+localized links to catalogue models, refurbishment, contact and the guide. Claims are limited to
+recorded catalogue facts; payment compatibility and availability are explicitly subject to enquiry.
+No review scores, fake prices, special AI schema or promises of AI recommendations are added.
+Crawler access remains allowed by robots.txt. This does not guarantee indexing, ranking or citation.
 
 ## Production setup reference
 
