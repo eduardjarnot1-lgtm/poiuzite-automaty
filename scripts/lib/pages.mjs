@@ -404,7 +404,8 @@ export function product(c, p) {
   const filled = filledSpecs(p);
   const missing = p.specs.filter((s) => !filled.includes(s)).map((s) => s.label);
   const desc = productText(p, 'description');
-  const ld = c.absUrl && !p.placeholder && {
+  // Google Product snippets need an offer or real review data. Quote-only and sold items have neither.
+  const ld = c.absUrl && !p.placeholder && p.price != null && !sold && {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: p.name,
@@ -412,9 +413,7 @@ export function product(c, p) {
     ...(p.manufacturer && { brand: { '@type': 'Brand', name: p.manufacturer } }),
     ...(p.model && { model: p.model }),
     ...(p.images.some((i) => !i.illustrative) && { image: p.images.filter((i) => !i.illustrative).map((i) => mediaUrl({ url: c.absUrl }, i.src)) }),
-    ...(p.price != null && !sold && {
-      offers: { '@type': 'Offer', price: s ? s.final : p.price, priceCurrency: c.site.catalogue.currency, url: c.absUrl(productPath(p)), itemCondition: p.condition === 'pouzity' ? 'https://schema.org/UsedCondition' : 'https://schema.org/RefurbishedCondition' },
-    }),
+    offers: { '@type': 'Offer', price: s ? s.final : p.price, priceCurrency: c.site.catalogue.currency, url: c.absUrl(productPath(p)), itemCondition: p.condition === 'pouzity' ? 'https://schema.org/UsedCondition' : 'https://schema.org/RefurbishedCondition' },
   };
   const facts = [
     ['Kategorie', html`<a href="${c.url(`automaty/${cat.slug}/`)}">${esc(cat.name)}</a>`],
