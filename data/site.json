@@ -1,6 +1,10 @@
 {
   "name": "Použité automaty",
-  "logoText": "použité automaty",
+  "logoText": "repasované a použité automaty",
+  "logoTextI18n": {
+    "sk": "repasované a použité automaty",
+    "de": "generalüberholte und gebrauchte Automaten"
+  },
   "tagline": "Prodej repasovaných automatů, servis a náhradní díly.",
   "baseUrl": "https://vendoplus.eu",
   "googleSiteVerification": "iri_sCItR5IHmYMvhdy56_89IYQp_GK5iXEFefaeds8",

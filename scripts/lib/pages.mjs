@@ -673,7 +673,7 @@ export function parts(c) {
   </div>
 </div>
 <section class="section section-tight">
-  <div class="wrap split">
+  <div class="wrap">
     <div>
       <h2>Co nám do poptávky napsat</h2>
       <ol class="steps">
@@ -683,10 +683,6 @@ export function parts(c) {
       </ol>
       <p>Fotografii štítku nebo dílu nám můžete poslat e-mailem.</p>
     </div>
-    <aside class="side-box">
-      <h2>Katalog dílů</h2>
-      <p>${ph('Doplňte, jaké díly a pro které značky běžně dodáváte. Seznam dílů lze později přidat jako samostatný katalog.')}</p>
-    </aside>
   </div>
 </section>
 <div class="section section-alt"><div class="wrap">
