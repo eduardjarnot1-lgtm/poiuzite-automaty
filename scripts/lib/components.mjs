@@ -1,6 +1,7 @@
 // Reusable page parts: layout, header, footer, breadcrumbs, product cards, enquiry form.
 import { esc, kesc, html, ph, czk, typeset } from './util.mjs';
 import { sale, effectivePrice, isListed, formatPrague, utcToPrague } from './catalog.mjs';
+import { pageMetadata } from './seo.mjs';
 import { keep, tx, tt, stripMarks, getLang, productText, translateHtml, currentDict, currentReport, LANGS, LANG_NAMES, OG_LOCALE } from './i18n.mjs';
 
 const INFO = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
@@ -378,8 +379,10 @@ export function finish(src) {
 
 export function layout(c, { title, description, body, head = '', scripts = [], bodyClass = '', ogImage }) {
   const lang = getLang();
-  // "Brand | page description" on every page
-  const fullTitle = `${keep(c.site.name)} | ${title}`;
+  const metadata = pageMetadata(c);
+  // The topic comes first; preserve reviewed metadata without a second translation pass.
+  const fullTitle = keep(`${metadata?.title || stripMarks(tt(title))} | Vendoplus`);
+  if (metadata) description = keep(metadata.description);
   // Canonical, hreflang and og:url come from the build (production origin + route map): absent in
   // preview builds and until data/site.json baseUrl is set. noindex pages have none of them.
   const canonical = c.canonical || null;

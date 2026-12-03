@@ -138,7 +138,7 @@ for (const lang of ['cs', 'de', 'sk']) {
       if (!p[field]) { report(path, `no ${field}`); continue; }
       if (seenText.has(p[field])) report(path, `${field} duplicates ${seenText.get(p[field])}`);
       seenText.set(p[field], path);
-      if (field === 'title' && !p.title.startsWith('Použité automaty | ')) report(path, `title does not follow "Brand | …": ${p.title}`);
+      if (field === 'title' && !p.title.endsWith(' | Vendoplus')) report(path, `title does not follow "Page topic | Vendoplus": ${p.title}`);
     }
   }
 }

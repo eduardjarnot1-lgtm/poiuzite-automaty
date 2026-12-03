@@ -43,6 +43,7 @@ const showUnverified = process.argv.includes('--show-unverified-assets');
 
 const load = async (f) => JSON.parse(await readFile(join(dataDir, f), 'utf8'));
 const site = await load('site.json');
+const seo = JSON.parse(await readFile(join(root, 'data', 'seo.json'), 'utf8'));
 const categories = await load('categories.json');
 const products = await load('products.json');
 const realizations = JSON.parse(await readFile(join(root, 'data', 'realizations.json'), 'utf8'));
@@ -191,7 +192,7 @@ for (const lang of LANGS) {
     const own = isIndexable(route, lang);
     const alts = own ? alternatesOf(route) : [];
     const c = {
-      site, categories, products, page: route, url, explicitIndex, formPreview: prototype || offline, ...(prototype && { proto }),
+      site, seo, categories, products, page: route, url, explicitIndex, formPreview: prototype || offline, ...(prototype && { proto }),
       lang, pagePath, logicalPath: route.path,
       // absolute production URL of a Czech address in this language (structured data, og:image)
       absUrl: absPath && ((target = '') => absPath(router.localize(target, lang, { strict: true }))),
