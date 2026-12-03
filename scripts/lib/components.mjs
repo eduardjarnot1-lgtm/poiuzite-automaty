@@ -1,7 +1,7 @@
 // Reusable page parts: layout, header, footer, breadcrumbs, product cards, enquiry form.
 import { esc, kesc, html, ph, czk, typeset } from './util.mjs';
 import { sale, effectivePrice, isListed, formatPrague, utcToPrague } from './catalog.mjs';
-import { pageMetadata } from './seo.mjs';
+import { pageMetadata, websiteIdentity } from './seo.mjs';
 import { keep, tx, tt, stripMarks, getLang, productText, translateHtml, currentDict, currentReport, LANGS, LANG_NAMES, OG_LOCALE } from './i18n.mjs';
 
 const INFO = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
@@ -16,8 +16,8 @@ const MAIL = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentC
 
 export const logo = (c) => {
   const text = c.site.logoTextI18n?.[getLang()] || c.site.logoText;
-  return html`<a class="logo" href="${c.url('')}" aria-label="${kesc(text)}, úvodní stránka">
-  <svg viewBox="0 0 32 32" aria-hidden="true">${LEAF}</svg><span class="logo-text" lang="${getLang()}" translate="no">${esc(text)}</span></a>`;
+  return html`<a class="logo" href="${c.url('')}" aria-label="${kesc(c.site.name + ' – ' + text)}, úvodní stránka">
+  <svg viewBox="0 0 32 32" aria-hidden="true">${LEAF}</svg><span class="logo-text" lang="${getLang()}" translate="no"><span class="logo-name">${esc(c.site.name)}</span><span class="logo-descriptor">${esc(text)}</span></span></a>`;
 };
 
 /* ---------- contact details: links when set, marked gaps when not ---------- */
@@ -398,6 +398,7 @@ export function layout(c, { title, description, body, head = '', scripts = [], b
 `).join('') : '';
   const og = ogImage && (/^https?:\/\//.test(ogImage) ? ogImage : c.absUrl ? c.absUrl(ogImage) : null);
   const noindex = c.noindex ?? c.page.noindex;
+  const identity = websiteIdentity(c);
   return finish(html`<!doctype html>
 <html lang="${lang}">
 <head>
@@ -405,6 +406,7 @@ export function layout(c, { title, description, body, head = '', scripts = [], b
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
+${identity && html`<script type="application/ld+json">${JSON.stringify(identity).replace(/</g, '\\u003c')}</script>\n`}
 ${canonical && c.page.path === '' && c.site.googleSiteVerification && html`<meta name="google-site-verification" content="${esc(c.site.googleSiteVerification)}">\n`}
 ${noindex && '<meta name="robots" content="noindex">\n'}${canonical && html`<link rel="canonical" href="${esc(canonical)}">\n`}${alternates}<meta property="og:type" content="website">
 <meta property="og:site_name" content="${kesc(c.site.name)}">

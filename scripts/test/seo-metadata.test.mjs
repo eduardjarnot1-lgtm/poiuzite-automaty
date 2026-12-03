@@ -1,13 +1,26 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { pageMetadata } from '../lib/seo.mjs';
+import { pageMetadata, websiteIdentity } from '../lib/seo.mjs';
 import { setLang } from '../lib/i18n.mjs';
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../../data/${name}.json`, import.meta.url), 'utf8'));
 const seo = load('seo');
 const products = load('products');
 const categories = load('categories');
+
+test('one truthful site identity is emitted on the production root, never previews or subdirectories', () => {
+  const c = { site: load('site'), canonical: 'https://vendoplus.eu/', lang: 'cs', page: { kind: 'home' } };
+  const identity = websiteIdentity(c);
+  assert.equal(identity.name, 'Vendoplus');
+  assert.equal(identity.url, c.canonical);
+  assert.equal(identity.alternateName, 'vendoplus.eu');
+  assert.equal(identity.publisher['@type'], 'Person');
+  assert.equal(identity.publisher.name, c.site.operator.legalName);
+  assert.equal(websiteIdentity({ ...c, canonical: null }), null);
+  assert.equal(websiteIdentity({ ...c, lang: 'de', canonical: c.canonical + 'de/' }), null);
+  assert.equal(websiteIdentity({ ...c, page: { kind: 'product' } }), null);
+});
 
 test('all languages have reviewed page and category metadata with matching coverage', () => {
   for (const lang of ['cs', 'de', 'sk']) {

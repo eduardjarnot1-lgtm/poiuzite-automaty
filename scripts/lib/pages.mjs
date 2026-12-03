@@ -54,6 +54,21 @@ function askCards(c, cats, { headingLevel = 3 } = {}) {
 
 const accessoryCategories = (c) => c.categories.filter((cat) => cat.accessory);
 
+// Reviewed, language-specific answers rendered in the initial HTML, with links to the source details.
+function buyingAnswers(c) {
+  const copy = c.buyingAnswers[c.lang];
+  return html`<section class="section section-alt" id="otazky" aria-labelledby="answers-title" lang="${c.lang}">
+  <div class="wrap buying-answers">
+    <h2 id="answers-title">${esc(copy.heading)}</h2>
+    <p>${esc(copy.intro)}</p>
+    ${copy.items.map((item) => html`<details id="otazka-${item.id}">
+      <summary>${esc(item.q)}</summary>
+      <div><p>${esc(item.a)}</p><p><a href="${c.url(item.path)}">${esc(item.link)}</a></p></div>
+    </details>`)}
+  </div>
+</section>`;
+}
+
 const emptyCategory = (c, cat, h = 'h2') => html`<div class="empty-state">
   ${catIcon(cat.slug)}
   <div>
@@ -144,7 +159,7 @@ export function home(c) {
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="eyebrow">Prodej použitých automatů</p>
+      <p class="eyebrow">${kesc(c.site.name)} · ${tx('Prodej použitých automatů')}</p>
       <h1 id="hero-title">Použité a repasované prodejní automaty</h1>
       <p class="hero-lead">Prodáváme nápojové, spirálové, karuselové a další prodejní automaty po kompletní repasi s roční zárukou.</p>
       <div class="hero-actions">
@@ -182,6 +197,7 @@ export function home(c) {
 
 ${relatedPromo(c)}
 ${cateringPromo(c)}
+${buyingAnswers(c)}
 
 ${onRequest.length > 0 && html`<section class="section section-alt" id="na-dotaz" aria-labelledby="ask-title">
   <div class="wrap">
@@ -759,20 +775,19 @@ export function about(c) {
   <div class="wrap split">
     <div class="prose">
       <h2>Kdo jsme</h2>
-      <p>${ph('Doplňte příběh firmy: od kdy působíte, kdo za firmou stojí, kde máte dílnu a sklad.')}</p>
+      <p lang="${c.lang}">${esc(c.buyingAnswers[c.lang].about)}</p>
       <h2>Co děláme</h2>
       <ul class="ticks">
         <li>Prodej použitých a repasovaných prodejních automatů</li>
         <li>Náhradní díly a příslušenství</li>
         <li>Opravy, servis a údržba</li>
       </ul>
-      <h2>Pro koho pracujeme</h2>
-      <p>${ph('Doplňte, komu nejčastěji prodáváte: provozovatelům automatů, firmám, školám…')}</p>
     </div>
     <aside class="side-box">
       <h2>Firemní údaje</h2>
       <dl class="facts">
         <div><dt>Název</dt><dd>${kesc(c.site.name)}</dd></div>
+        <div><dt>Provozovatel</dt><dd>${kesc(c.site.operator.legalName)}</dd></div>
         <div><dt>IČO</dt><dd>${c.site.contact.companyId ? kesc(c.site.contact.companyId) : ph('doplní se')}</dd></div>
         <div><dt>Adresa</dt><dd>${c.site.contact.address ? kesc(c.site.contact.address) : ph('doplní se')}</dd></div>
       </dl>
