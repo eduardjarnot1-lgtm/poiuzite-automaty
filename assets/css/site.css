@@ -164,6 +164,9 @@ body:has(.scrub) .site-header { position: relative; }   /* the scroll-driven sec
 .header-inner { display: flex; align-items: center; gap: var(--s3); min-height: var(--header-h); }
 .logo { display: inline-flex; align-items: center; gap: 10px; flex: none; color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; letter-spacing: -.02em; text-decoration: none; }
 .logo:hover { color: var(--ink); }
+.logo-text { max-width: 210px; line-height: 1.15; }
+.logo svg { flex-shrink: 0; }
+.header-inner > .logo { min-width: 0; flex-shrink: 1; }
 .logo svg { width: 32px; height: 32px; padding: 7px; border-radius: 9px; background: var(--accent); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15); }
 .site-nav { margin-left: auto; display: flex; align-items: center; }
 .nav-list { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
@@ -1188,6 +1191,7 @@ html:has(body.is-home) { scroll-padding-top: var(--s2); }
 @media (max-width: 599px) {
   .js .header-cta { display: none; }
   .js .nav-toggle { margin-left: auto; }
+  .header-inner > .logo { flex: 1; }
 }
 @media (max-width: 960px) {
   .header-cta { order: 1; }

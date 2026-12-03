@@ -14,8 +14,11 @@ export const ARROW = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="
 const PHONE = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
 const MAIL = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>';
 
-export const logo = (c) => html`<a class="logo" href="${c.url('')}" aria-label="${kesc(c.site.name)}, úvodní stránka">
-  <svg viewBox="0 0 32 32" aria-hidden="true">${LEAF}</svg><span class="logo-text" lang="cs" translate="no">${esc(c.site.logoText)}</span></a>`;
+export const logo = (c) => {
+  const text = c.site.logoTextI18n?.[getLang()] || c.site.logoText;
+  return html`<a class="logo" href="${c.url('')}" aria-label="${kesc(text)}, úvodní stránka">
+  <svg viewBox="0 0 32 32" aria-hidden="true">${LEAF}</svg><span class="logo-text" lang="${getLang()}" translate="no">${esc(text)}</span></a>`;
+};
 
 /* ---------- contact details: links when set, marked gaps when not ---------- */
 const telHref = (p) => 'tel:' + p.replace(/[^\d+]/g, '');
@@ -409,7 +412,8 @@ ${noindex && '<meta name="robots" content="noindex">\n'}${canonical && html`<lin
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:locale" content="${OG_LOCALE[lang]}">
 ${ogAlt}${canonical && html`<meta property="og:url" content="${esc(canonical)}">\n`}${og && html`<meta property="og:image" content="${esc(og)}">\n`}<meta name="theme-color" content="${c.page.path === '' ? '#f3f7f5' : '#fbfcf9'}">
-<link rel="icon" href="${c.url('assets/img/favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="${c.url('assets/img/favicon.png')}" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="${c.url('assets/img/apple-touch-icon.png')}" sizes="180x180">
 <link rel="stylesheet" href="${c.url('assets/fonts/fonts.css')}">
 <link rel="stylesheet" href="${c.url('assets/css/site.css')}">
 ${head}<script>document.documentElement.classList.add('js')</script>${lang !== 'cs' && html`\n<script src="${c.url(`assets/js/i18n/${lang}.js`)}"></script>`}${c.proto && '\n' + c.proto.head(c)}
