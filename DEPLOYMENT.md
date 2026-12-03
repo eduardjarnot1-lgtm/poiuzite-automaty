@@ -72,8 +72,12 @@ addresses on that site). The 404 page and the admin prototype exist only in Czec
   homepage). A language version is left out of the set (and marked noindex) when it is not a real
   translation: today this applies to a product whose description translation is missing or older
   than the Czech text.
-- **Titles**: `Použité automaty | <page description>` in the page's language; product pages
-  `Použité automaty | <machine name> – <category>`. Meta descriptions, `og:title`, `og:description`,
+- **Titles**: `<page topic> | Vendoplus` in the page's language; product pages
+  `<manufacturer/model> – <machine type> | Vendoplus`. Reviewed page/category titles and descriptions
+  live in `data/seo.json` (cs/de/sk), separate from visible headings. Product descriptions use
+  the first sentence of the current translated summary and a localized enquiry line; sold machines
+  use a sold notice instead. `scripts/lib/seo.mjs` resolves these values for the layout.
+  Meta descriptions, `og:title`, `og:description`,
   `og:locale` (+ `og:locale:alternate`), `og:url`, `og:image` and JSON-LD breadcrumbs follow the page
   language and final address.
 - **Delivered HTML**: every language version is a static HTML file with its content, `lang`,

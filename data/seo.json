@@ -1,0 +1,77 @@
+{
+  "cs": {
+    "pages": {
+      "": ["Použité a repasované automaty", "Vyberte si repasované nápojové, spirálové a karuselové automaty se zárukou 12 měsíců. Prohlédněte si nabídku a nezávazně poptejte cenu."],
+      "automaty/": ["Nabídka použitých a repasovaných automatů", "Prohlédněte si nabídku použitých a repasovaných automatů na kávu, nápoje, občerstvení i mražené zboží. Cenu a dostupnost potvrdíme na dotaz."],
+      "repasovane-automaty/": ["Repasované automaty se zárukou 12 měsíců", "Prodejní automaty po kompletní repasi, vyčištění a odzkoušení se zárukou 12 měsíců. Podívejte se, jak automaty připravujeme, a poptejte nabídku."],
+      "servis/": ["Servis a opravy prodejních automatů", "Potřebujete opravit prodejní automat? Napište výrobce, model a popis závady. Domluvíme další postup pro opravu, servis nebo pravidelnou údržbu."],
+      "nahradni-dily/": ["Náhradní díly pro prodejní automaty", "Poptávejte náhradní díly a příslušenství pro prodejní automaty. Napište výrobce, model a potřebný díl. Ověříme jeho dostupnost a cenu."],
+      "realizace/": ["Realizace a fotografie prodejních automatů", "Prohlédněte si fotografie prodejních automatů, jejich instalací a polepů. Inspirujte se realizacemi a nezávazně poptejte automat pro svůj provoz."],
+      "o-nas/": ["O nás – prodej repasovaných automatů", "Poznejte Vendoplus: prodej použitých a repasovaných automatů, servis a náhradní díly. Najdete nás v Brně. Napište nám, jaký automat hledáte."],
+      "kontakt/": ["Kontakt a nezávazná poptávka automatu", "Poptáváte automat, servis nebo náhradní díl? Kontaktujte Vendoplus telefonicky, e-mailem nebo formulářem. Kontakt a adresa v Brně na jednom místě."],
+      "pruvodce-vyberem/": ["Jak vybrat prodejní automat – průvodce", "Vyberte vhodný typ prodejního automatu pomocí krátkého dotazníku. Získáte přehled požadavků bez telefonování a bez zadávání kontaktních údajů."]
+    },
+    "categories": {
+      "napojove-automaty": ["Repasované nápojové automaty", "Vyberte si repasovaný automat na instantní nápoje nebo zrnkovou kávu. Prohlédněte si modely a parametry. Cenu a dostupnost ověříme na dotaz.", "nápojový automat"],
+      "instantni-kavove-automaty": ["Repasované automaty na instantní nápoje", "Nabídka repasovaných automatů na instantní kávu a teplé nápoje značek Rhea a Necta. Porovnejte modely a parametry a nezávazně poptejte cenu.", "automat na instantní nápoje"],
+      "automaty-na-zrnkovou-kavu": ["Repasované automaty na zrnkovou kávu", "Hledáte použitý automat na zrnkovou kávu? Prohlédněte si repasované modely a jejich parametry. Cenu a dostupnost konkrétního kusu potvrdíme na dotaz.", "automat na zrnkovou kávu"],
+      "spiralove-automaty": ["Repasované spirálové automaty", "Spirálové prodejní automaty na balené občerstvení a nápoje po kompletní repasi. Prohlédněte si modely, kapacitu a chlazení. Cenu sdělíme na dotaz.", "spirálový automat"],
+      "karuselove-automaty": ["Repasované karuselové automaty", "Prohlédněte si repasované karuselové automaty s otočnými patry a jednotlivými výdejními přihrádkami. Parametry, fotografie a nezávazná poptávka ceny.", "karuselový automat"],
+      "ostatni-prodejni-automaty": ["Použité automaty na mražené zboží", "Nabídka automatů na mražené zboží značek AHT a Fastcorp po kompletní repasi. Konkrétní model, konfiguraci, cenu a dostupnost upřesníme na dotaz.", "automat na mražené zboží"],
+      "mincovniky": ["Mincovníky do prodejních automatů", "Poptáváte mincovník do prodejního automatu? Napište výrobce, model a požadovaný způsob plateb. Ověříme vhodné provedení, dostupnost a cenu.", "mincovník"],
+      "platebni-terminaly": ["Platební terminály do prodejních automatů", "Poptávejte platební terminál pro bezhotovostní platby v automatu. Napište model a své požadavky. Vhodné řešení, cenu a dostupnost ověříme na dotaz.", "platební terminál"]
+    },
+    "productCta": "Parametry, stav a nezávazná poptávka ceny.",
+    "soldCta": "Tento kus je prodaný. Zeptejte se na podobný automat."
+  },
+  "sk": {
+    "pages": {
+      "": ["Použité a repasované automaty", "Vyberte si repasované nápojové, špirálové a karuselové automaty so zárukou 12 mesiacov. Prezrite si ponuku a nezáväzne si vyžiadajte cenu."],
+      "automaty/": ["Ponuka použitých a repasovaných automatov", "Prezrite si ponuku použitých a repasovaných automatov na kávu, nápoje, občerstvenie aj mrazený tovar. Cenu a dostupnosť potvrdíme na dopyt."],
+      "repasovane-automaty/": ["Repasované automaty so zárukou 12 mesiacov", "Predajné automaty po kompletnej repasácii, vyčistení a odskúšaní so zárukou 12 mesiacov. Pozrite sa, ako automaty pripravujeme, a vyžiadajte si ponuku."],
+      "servis/": ["Servis a opravy predajných automatov", "Potrebujete opraviť predajný automat? Napíšte výrobcu, model a opis poruchy. Dohodneme ďalší postup pri oprave, servise alebo pravidelnej údržbe."],
+      "nahradni-dily/": ["Náhradné diely pre predajné automaty", "Vyžiadajte si náhradné diely a príslušenstvo pre predajné automaty. Napíšte výrobcu, model a potrebný diel. Overíme jeho dostupnosť a cenu."],
+      "realizace/": ["Realizácie a fotografie predajných automatov", "Prezrite si fotografie predajných automatov, ich inštalácií a polepov. Inšpirujte sa realizáciami a nezáväzne si vyžiadajte automat pre svoju prevádzku."],
+      "o-nas/": ["O nás – predaj repasovaných automatov", "Spoznajte Vendoplus: predaj použitých a repasovaných automatov, servis a náhradné diely. Nájdete nás v Brne. Napíšte nám, aký automat hľadáte."],
+      "kontakt/": ["Kontakt a nezáväzný dopyt na automat", "Hľadáte automat, servis alebo náhradný diel? Kontaktujte Vendoplus telefonicky, e-mailom alebo formulárom. Kontakt a adresa v Brne na jednom mieste."],
+      "pruvodce-vyberem/": ["Ako vybrať predajný automat – sprievodca", "Vyberte vhodný typ predajného automatu pomocou krátkeho dotazníka. Získate prehľad požiadaviek bez telefonovania a bez zadávania kontaktných údajov."]
+    },
+    "categories": {
+      "napojove-automaty": ["Repasované nápojové automaty", "Vyberte si repasovaný automat na instantné nápoje alebo zrnkovú kávu. Prezrite si modely a parametre. Cenu a dostupnosť overíme na dopyt.", "nápojový automat"],
+      "instantni-kavove-automaty": ["Repasované automaty na instantné nápoje", "Ponuka repasovaných automatov na instantnú kávu a teplé nápoje značiek Rhea a Necta. Porovnajte modely a parametre a nezáväzne si vyžiadajte cenu.", "automat na instantné nápoje"],
+      "automaty-na-zrnkovou-kavu": ["Repasované automaty na zrnkovú kávu", "Hľadáte použitý automat na zrnkovú kávu? Prezrite si repasované modely a ich parametre. Cenu a dostupnosť konkrétneho kusu potvrdíme na dopyt.", "automat na zrnkovú kávu"],
+      "spiralove-automaty": ["Repasované špirálové automaty", "Špirálové predajné automaty na balené občerstvenie a nápoje po kompletnej repasácii. Prezrite si modely, kapacitu a chladenie. Cenu oznámime na dopyt.", "špirálový automat"],
+      "karuselove-automaty": ["Repasované karuselové automaty", "Prezrite si repasované karuselové automaty s otočnými poschodiami a jednotlivými výdajnými priehradkami. Parametre, fotografie a nezáväzný dopyt na cenu.", "karuselový automat"],
+      "ostatni-prodejni-automaty": ["Použité automaty na mrazený tovar", "Ponuka automatov na mrazený tovar značiek AHT a Fastcorp po kompletnej repasácii. Konkrétny model, konfiguráciu, cenu a dostupnosť upresníme na dopyt.", "automat na mrazený tovar"],
+      "mincovniky": ["Mincovníky do predajných automatov", "Hľadáte mincovník do predajného automatu? Napíšte výrobcu, model a požadovaný spôsob platieb. Overíme vhodné vyhotovenie, dostupnosť a cenu.", "mincovník"],
+      "platebni-terminaly": ["Platobné terminály do predajných automatov", "Vyžiadajte si platobný terminál na bezhotovostné platby v automate. Napíšte model a svoje požiadavky. Vhodné riešenie, cenu a dostupnosť overíme na dopyt.", "platobný terminál"]
+    },
+    "productCta": "Parametre, stav a nezáväzný dopyt na cenu.",
+    "soldCta": "Tento kus je predaný. Opýtajte sa na podobný automat."
+  },
+  "de": {
+    "pages": {
+      "": ["Gebrauchte und generalüberholte Automaten", "Entdecken Sie generalüberholte Getränke-, Spiral- und Karussellautomaten mit 12 Monaten Garantie. Modelle ansehen und unverbindlich Preise anfragen."],
+      "automaty/": ["Gebrauchte Automaten – Modelle im Überblick", "Entdecken Sie gebrauchte und generalüberholte Automaten für Kaffee, Getränke, Snacks und Tiefkühlware. Preis und Verfügbarkeit bestätigen wir auf Anfrage."],
+      "repasovane-automaty/": ["Generalüberholte Automaten mit 12 Monaten Garantie", "Verkaufsautomaten nach vollständiger Generalüberholung, Reinigung und Prüfung mit 12 Monaten Garantie. Mehr zur Aufbereitung erfahren und Angebot anfragen."],
+      "servis/": ["Service und Reparatur von Verkaufsautomaten", "Benötigt Ihr Verkaufsautomat eine Reparatur? Nennen Sie Hersteller, Modell und Fehlerbeschreibung. Wir besprechen das Vorgehen für Reparatur oder Wartung."],
+      "nahradni-dily/": ["Ersatzteile für Verkaufsautomaten", "Fragen Sie Ersatzteile und Zubehör für Verkaufsautomaten an. Nennen Sie Hersteller, Modell und das benötigte Teil. Wir prüfen Verfügbarkeit und Preis."],
+      "realizace/": ["Referenzen und Fotos von Verkaufsautomaten", "Sehen Sie Fotos von Verkaufsautomaten, Installationen und Folierungen. Lassen Sie sich von unseren Referenzen inspirieren und fragen Sie einen Automaten an."],
+      "o-nas/": ["Über uns – gebrauchte Verkaufsautomaten", "Lernen Sie Vendoplus kennen: gebrauchte und generalüberholte Automaten, Service und Ersatzteile. Unser Standort ist Brünn. Schreiben Sie uns, was Sie suchen."],
+      "kontakt/": ["Kontakt und unverbindliche Automatenanfrage", "Sie suchen einen Automaten, Service oder Ersatzteile? Kontaktieren Sie Vendoplus per Telefon, E-Mail oder Formular. Kontaktdaten und Adresse in Brünn."],
+      "pruvodce-vyberem/": ["Den passenden Verkaufsautomaten finden", "Finden Sie mit einem kurzen Fragebogen die passende Automatenart. Stellen Sie Ihre Anforderungen zusammen – ohne Telefonat und ohne Angabe von Kontaktdaten."]
+    },
+    "categories": {
+      "napojove-automaty": ["Generalüberholte Getränkeautomaten", "Entdecken Sie generalüberholte Automaten für Instantgetränke oder Bohnenkaffee. Vergleichen Sie Modelle und technische Daten. Preis und Verfügbarkeit auf Anfrage.", "Getränkeautomat"],
+      "instantni-kavove-automaty": ["Gebrauchte Automaten für Instantgetränke", "Generalüberholte Automaten für Instantkaffee und Heißgetränke von Rhea und Necta. Vergleichen Sie Modelle und technische Daten und fragen Sie den Preis an.", "Instantgetränkeautomat"],
+      "automaty-na-zrnkovou-kavu": ["Gebrauchte Automaten für Bohnenkaffee", "Sie suchen einen gebrauchten Automaten für Bohnenkaffee? Entdecken Sie generalüberholte Modelle und technische Daten. Preis und Verfügbarkeit auf Anfrage.", "Bohnenkaffeeautomat"],
+      "spiralove-automaty": ["Gebrauchte und generalüberholte Spiralautomaten", "Generalüberholte Spiralautomaten für verpackte Snacks und Getränke. Entdecken Sie Modelle, Kapazität und Kühlung und fragen Sie unverbindlich den Preis an.", "Spiralautomat"],
+      "karuselove-automaty": ["Gebrauchte Karussellautomaten", "Entdecken Sie generalüberholte Karussellautomaten mit drehbaren Ebenen und einzelnen Ausgabefächern. Technische Daten, Fotos und unverbindliche Preisanfrage.", "Karussellautomat"],
+      "ostatni-prodejni-automaty": ["Gebrauchte Automaten für Tiefkühlware", "Generalüberholte Automaten für Tiefkühlware von AHT und Fastcorp. Das konkrete Modell, die Konfiguration, den Preis und die Verfügbarkeit nennen wir auf Anfrage.", "Tiefkühlautomat"],
+      "mincovniky": ["Münzprüfer für Verkaufsautomaten", "Sie suchen einen Münzprüfer für Ihren Verkaufsautomaten? Nennen Sie Hersteller, Modell und gewünschte Zahlungsart. Wir prüfen Ausführung, Preis und Verfügbarkeit.", "Münzprüfer"],
+      "platebni-terminaly": ["Zahlungsterminals für Verkaufsautomaten", "Fragen Sie ein Terminal für bargeldlose Zahlungen am Automaten an. Nennen Sie Modell und Anforderungen. Passende Lösung, Preis und Verfügbarkeit auf Anfrage.", "Zahlungsterminal"]
+    },
+    "productCta": "Technische Daten, Zustand und unverbindliche Preisanfrage.",
+    "soldCta": "Dieses Gerät ist verkauft. Fragen Sie nach einem ähnlichen Automaten."
+  }
+}
