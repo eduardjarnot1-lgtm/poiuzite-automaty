@@ -144,7 +144,7 @@ export function home(c) {
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="eyebrow">Prodej použitých automatů</p>
+      <p class="eyebrow">${kesc(c.site.name)} · ${tx('Prodej použitých automatů')}</p>
       <h1 id="hero-title">Použité a repasované prodejní automaty</h1>
       <p class="hero-lead">Prodáváme nápojové, spirálové, karuselové a další prodejní automaty po kompletní repasi s roční zárukou.</p>
       <div class="hero-actions">

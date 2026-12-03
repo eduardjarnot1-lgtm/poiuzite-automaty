@@ -1,5 +1,22 @@
 import { productText } from './i18n.mjs';
 
+// One site identity on the production root homepage, not separate brands for /de/ and /sk/.
+export function websiteIdentity(c) {
+  if (!c.canonical || c.lang !== 'cs' || c.page.kind !== 'home') return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${c.canonical}#website`,
+    name: c.site.name,
+    alternateName: new URL(c.canonical).hostname,
+    url: c.canonical,
+    inLanguage: ['cs', 'de', 'sk'],
+    ...(c.site.operator?.legalName && {
+      publisher: { '@type': 'Person', '@id': `${c.canonical}#operator`, name: c.site.operator.legalName },
+    }),
+  };
+}
+
 // Metadata is separate from visible headings. Logical paths stay Czech in every language.
 export function pageMetadata(c) {
   const copy = c.seo?.[c.lang];
