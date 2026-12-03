@@ -107,10 +107,8 @@ export function header(c) {
         </li>`;
         })}
         <li class="nav-mobile-only"><a class="btn btn-primary" href="${c.url('kontakt/')}#formular">Poptat automat</a></li>
-        ${c.page?.path === '404' ? '' : html`<li class="nav-mobile-only nav-lang">${langSwitch(c, { full: true })}</li>`}
       </ul>
     </nav>
-    ${langSwitch(c)}
     <a class="btn btn-primary btn-sm header-cta" href="${c.url('kontakt/')}#formular">Poptat automat</a>
   </div>
 </header>`;
