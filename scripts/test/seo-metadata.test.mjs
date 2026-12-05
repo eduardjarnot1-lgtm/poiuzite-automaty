@@ -14,7 +14,7 @@ test('one truthful site identity is emitted on the production root, never previe
   const identity = websiteIdentity(c);
   assert.equal(identity.name, 'Vendoplus');
   assert.equal(identity.url, c.canonical);
-  assert.equal(identity.alternateName, 'vendoplus.eu');
+  assert.deepEqual(identity.alternateName, ['Vendo Plus', 'vendoplus.eu']);
   assert.equal(identity.publisher['@type'], 'Person');
   assert.equal(identity.publisher.name, c.site.operator.legalName);
   assert.equal(websiteIdentity({ ...c, canonical: null }), null);
@@ -58,4 +58,13 @@ test('sold machines do not invite a price enquiry for the sold unit', () => {
   assert.ok(meta.description.endsWith(seo.de.soldCta));
   assert.ok(!meta.description.endsWith(seo.de.productCta));
   setLang('cs');
+});
+
+test('homepage copy prioritizes refurbishment and explains the spaced brand in every language', () => {
+  const answers = load('buying-answers');
+  for (const [lang, word] of Object.entries({cs: 'Repasované', sk: 'Repasované', de: 'Generalüberholte'})) {
+    assert.ok(seo[lang].pages[''][0].startsWith(word));
+    assert.ok(answers[lang].home.title.startsWith(word));
+    assert.ok(answers[lang].home.lead.includes('Vendoplus (Vendo Plus)'));
+  }
 });

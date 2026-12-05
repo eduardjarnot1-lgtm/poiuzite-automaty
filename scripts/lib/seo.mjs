@@ -8,7 +8,7 @@ export function websiteIdentity(c) {
     '@type': 'WebSite',
     '@id': `${c.canonical}#website`,
     name: c.site.name,
-    alternateName: new URL(c.canonical).hostname,
+    alternateName: ['Vendo Plus', new URL(c.canonical).hostname],
     url: c.canonical,
     inLanguage: ['cs', 'de', 'sk'],
     ...(c.site.operator?.legalName && {

@@ -159,9 +159,9 @@ export function home(c) {
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="eyebrow">${kesc(c.site.name)} · ${tx('Prodej použitých automatů')}</p>
-      <h1 id="hero-title">Použité a repasované prodejní automaty</h1>
-      <p class="hero-lead">Prodáváme nápojové, spirálové, karuselové a další prodejní automaty po kompletní repasi s roční zárukou.</p>
+      <p class="eyebrow">${kesc(c.site.name)} · ${kesc(c.buyingAnswers[c.lang].home.eyebrow)}</p>
+      <h1 id="hero-title">${kesc(c.buyingAnswers[c.lang].home.title)}</h1>
+      <p class="hero-lead">${kesc(c.buyingAnswers[c.lang].home.lead)}</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="#nabidka">Prohlédnout nabídku</a>
         <a class="btn btn-secondary btn-lg" href="${c.url(GUIDE_PATH)}">Poradit s výběrem</a>
