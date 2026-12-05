@@ -1,13 +1,13 @@
 {
   "cs": {
     "pages": {
-      "": ["Použité a repasované automaty", "Vyberte si repasované nápojové, spirálové a karuselové automaty se zárukou 12 měsíců. Prohlédněte si nabídku a nezávazně poptejte cenu."],
-      "automaty/": ["Nabídka použitých a repasovaných automatů", "Prohlédněte si nabídku použitých a repasovaných automatů na kávu, nápoje, občerstvení i mražené zboží. Cenu a dostupnost potvrdíme na dotaz."],
+      "": ["Repasované a použité automaty", "Vendoplus (Vendo Plus): repasované prodejní automaty na kávu, nápoje i občerstvení se zárukou 12 měsíců. Prohlédněte si nabídku a nezávazně poptejte cenu."],
+      "automaty/": ["Nabídka repasovaných a použitých automatů", "Prohlédněte si nabídku repasovaných a použitých automatů na kávu, nápoje, občerstvení i mražené zboží. Cenu a dostupnost potvrdíme na dotaz."],
       "repasovane-automaty/": ["Repasované automaty se zárukou 12 měsíců", "Prodejní automaty po kompletní repasi, vyčištění a odzkoušení se zárukou 12 měsíců. Podívejte se, jak automaty připravujeme, a poptejte nabídku."],
       "servis/": ["Servis a opravy prodejních automatů", "Potřebujete opravit prodejní automat? Napište výrobce, model a popis závady. Domluvíme další postup pro opravu, servis nebo pravidelnou údržbu."],
       "nahradni-dily/": ["Náhradní díly pro prodejní automaty", "Poptávejte náhradní díly a příslušenství pro prodejní automaty. Napište výrobce, model a potřebný díl. Ověříme jeho dostupnost a cenu."],
       "realizace/": ["Realizace a fotografie prodejních automatů", "Prohlédněte si fotografie prodejních automatů, jejich instalací a polepů. Inspirujte se realizacemi a nezávazně poptejte automat pro svůj provoz."],
-      "o-nas/": ["O nás – prodej repasovaných automatů", "Poznejte Vendoplus: prodej použitých a repasovaných automatů, servis a náhradní díly. Najdete nás v Brně. Napište nám, jaký automat hledáte."],
+      "o-nas/": ["O nás – prodej repasovaných automatů", "Poznejte Vendoplus: prodej repasovaných a použitých automatů, servis a náhradní díly. Najdete nás v Brně. Napište nám, jaký automat hledáte."],
       "kontakt/": ["Kontakt a nezávazná poptávka automatu", "Poptáváte automat, servis nebo náhradní díl? Kontaktujte Vendoplus telefonicky, e-mailem nebo formulářem. Kontakt a adresa v Brně na jednom místě."],
       "pruvodce-vyberem/": ["Jak vybrat prodejní automat – průvodce", "Vyberte vhodný typ prodejního automatu pomocí krátkého dotazníku. Získáte přehled požadavků bez telefonování a bez zadávání kontaktních údajů."]
     },
@@ -26,13 +26,13 @@
   },
   "sk": {
     "pages": {
-      "": ["Použité a repasované automaty", "Vyberte si repasované nápojové, špirálové a karuselové automaty so zárukou 12 mesiacov. Prezrite si ponuku a nezáväzne si vyžiadajte cenu."],
-      "automaty/": ["Ponuka použitých a repasovaných automatov", "Prezrite si ponuku použitých a repasovaných automatov na kávu, nápoje, občerstvenie aj mrazený tovar. Cenu a dostupnosť potvrdíme na dopyt."],
+      "": ["Repasované a použité automaty", "Vyberte si repasované nápojové, špirálové a karuselové automaty so zárukou 12 mesiacov. Prezrite si ponuku a nezáväzne si vyžiadajte cenu."],
+      "automaty/": ["Ponuka repasovaných a použitých automatov", "Prezrite si ponuku repasovaných a použitých automatov na kávu, nápoje, občerstvenie aj mrazený tovar. Cenu a dostupnosť potvrdíme na dopyt."],
       "repasovane-automaty/": ["Repasované automaty so zárukou 12 mesiacov", "Predajné automaty po kompletnej repasácii, vyčistení a odskúšaní so zárukou 12 mesiacov. Pozrite sa, ako automaty pripravujeme, a vyžiadajte si ponuku."],
       "servis/": ["Servis a opravy predajných automatov", "Potrebujete opraviť predajný automat? Napíšte výrobcu, model a opis poruchy. Dohodneme ďalší postup pri oprave, servise alebo pravidelnej údržbe."],
       "nahradni-dily/": ["Náhradné diely pre predajné automaty", "Vyžiadajte si náhradné diely a príslušenstvo pre predajné automaty. Napíšte výrobcu, model a potrebný diel. Overíme jeho dostupnosť a cenu."],
       "realizace/": ["Realizácie a fotografie predajných automatov", "Prezrite si fotografie predajných automatov, ich inštalácií a polepov. Inšpirujte sa realizáciami a nezáväzne si vyžiadajte automat pre svoju prevádzku."],
-      "o-nas/": ["O nás – predaj repasovaných automatov", "Spoznajte Vendoplus: predaj použitých a repasovaných automatov, servis a náhradné diely. Nájdete nás v Brne. Napíšte nám, aký automat hľadáte."],
+      "o-nas/": ["O nás – predaj repasovaných automatov", "Spoznajte Vendoplus: predaj repasovaných a použitých automatov, servis a náhradné diely. Nájdete nás v Brne. Napíšte nám, aký automat hľadáte."],
       "kontakt/": ["Kontakt a nezáväzný dopyt na automat", "Hľadáte automat, servis alebo náhradný diel? Kontaktujte Vendoplus telefonicky, e-mailom alebo formulárom. Kontakt a adresa v Brne na jednom mieste."],
       "pruvodce-vyberem/": ["Ako vybrať predajný automat – sprievodca", "Vyberte vhodný typ predajného automatu pomocou krátkeho dotazníka. Získate prehľad požiadaviek bez telefonovania a bez zadávania kontaktných údajov."]
     },
@@ -51,13 +51,13 @@
   },
   "de": {
     "pages": {
-      "": ["Gebrauchte und generalüberholte Automaten", "Entdecken Sie generalüberholte Getränke-, Spiral- und Karussellautomaten mit 12 Monaten Garantie. Modelle ansehen und unverbindlich Preise anfragen."],
-      "automaty/": ["Gebrauchte Automaten – Modelle im Überblick", "Entdecken Sie gebrauchte und generalüberholte Automaten für Kaffee, Getränke, Snacks und Tiefkühlware. Preis und Verfügbarkeit bestätigen wir auf Anfrage."],
+      "": ["Generalüberholte und gebrauchte Automaten", "Entdecken Sie generalüberholte Getränke-, Spiral- und Karussellautomaten mit 12 Monaten Garantie. Modelle ansehen und unverbindlich Preise anfragen."],
+      "automaty/": ["Gebrauchte Automaten – Modelle im Überblick", "Entdecken Sie generalüberholte und gebrauchte Automaten für Kaffee, Getränke, Snacks und Tiefkühlware. Preis und Verfügbarkeit bestätigen wir auf Anfrage."],
       "repasovane-automaty/": ["Generalüberholte Automaten mit 12 Monaten Garantie", "Verkaufsautomaten nach vollständiger Generalüberholung, Reinigung und Prüfung mit 12 Monaten Garantie. Mehr zur Aufbereitung erfahren und Angebot anfragen."],
       "servis/": ["Service und Reparatur von Verkaufsautomaten", "Benötigt Ihr Verkaufsautomat eine Reparatur? Nennen Sie Hersteller, Modell und Fehlerbeschreibung. Wir besprechen das Vorgehen für Reparatur oder Wartung."],
       "nahradni-dily/": ["Ersatzteile für Verkaufsautomaten", "Fragen Sie Ersatzteile und Zubehör für Verkaufsautomaten an. Nennen Sie Hersteller, Modell und das benötigte Teil. Wir prüfen Verfügbarkeit und Preis."],
       "realizace/": ["Referenzen und Fotos von Verkaufsautomaten", "Sehen Sie Fotos von Verkaufsautomaten, Installationen und Folierungen. Lassen Sie sich von unseren Referenzen inspirieren und fragen Sie einen Automaten an."],
-      "o-nas/": ["Über uns – gebrauchte Verkaufsautomaten", "Lernen Sie Vendoplus kennen: gebrauchte und generalüberholte Automaten, Service und Ersatzteile. Unser Standort ist Brünn. Schreiben Sie uns, was Sie suchen."],
+      "o-nas/": ["Über uns – gebrauchte Verkaufsautomaten", "Lernen Sie Vendoplus kennen: generalüberholte und gebrauchte Automaten, Service und Ersatzteile. Unser Standort ist Brünn. Schreiben Sie uns, was Sie suchen."],
       "kontakt/": ["Kontakt und unverbindliche Automatenanfrage", "Sie suchen einen Automaten, Service oder Ersatzteile? Kontaktieren Sie Vendoplus per Telefon, E-Mail oder Formular. Kontaktdaten und Adresse in Brünn."],
       "pruvodce-vyberem/": ["Den passenden Verkaufsautomaten finden", "Finden Sie mit einem kurzen Fragebogen die passende Automatenart. Stellen Sie Ihre Anforderungen zusammen – ohne Telefonat und ohne Angabe von Kontaktdaten."]
     },

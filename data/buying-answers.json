@@ -1,5 +1,6 @@
 {
   "cs": {
+    "home": {"eyebrow": "Prodej repasovaných automatů", "title": "Repasované a použité prodejní automaty", "lead": "Vendoplus (Vendo Plus) nabízí repasované nápojové, spirálové, karuselové a další prodejní automaty. Automaty po kompletní repasi dodáváme s roční zárukou."},
     "about": "Vendoplus je web s nabídkou použitých a repasovaných prodejních automatů, servisu a náhradních dílů. Provozovatelem je Ing. Jan Petr. Kontaktní adresa je Kaštanová 489/34, 620 00 Brno. Nabídku pro konkrétní kus připravujeme na základě nezávazné poptávky.",
     "heading": "Co vědět před výběrem automatu",
     "intro": "Odpovědi vycházejí z nabídky Vendoplus. Vybavení, stav, cenu a dostupnost konkrétního kusu potvrdíme v odpovědi na poptávku.",
@@ -14,6 +15,7 @@
     ]
   },
   "sk": {
+    "home": {"eyebrow": "Predaj repasovaných automatov", "title": "Repasované a použité predajné automaty", "lead": "Vendoplus (Vendo Plus) ponúka repasované nápojové, špirálové, karuselové a ďalšie predajné automaty. Automaty po kompletnej repase dodávame s ročnou zárukou."},
     "about": "Vendoplus je web s ponukou použitých a repasovaných predajných automatov, servisu a náhradných dielov. Prevádzkovateľom je Ing. Jan Petr. Kontaktná adresa je Kaštanová 489/34, 620 00 Brno. Ponuku pre konkrétny kus pripravujeme na základe nezáväzného dopytu.",
     "heading": "Čo vedieť pred výberom automatu",
     "intro": "Odpovede vychádzajú z ponuky Vendoplus. Vybavenie, stav, cenu a dostupnosť konkrétneho kusu potvrdíme v odpovedi na dopyt.",
@@ -28,6 +30,7 @@
     ]
   },
   "de": {
+    "home": {"eyebrow": "Verkauf generalüberholter Automaten", "title": "Generalüberholte und gebrauchte Verkaufsautomaten", "lead": "Vendoplus (Vendo Plus) bietet generalüberholte Getränke-, Spiral-, Karussell- und weitere Verkaufsautomaten an. Vollständig generalüberholte Automaten liefern wir mit einem Jahr Garantie."},
     "about": "Vendoplus ist eine Website mit einem Angebot an gebrauchten und generalüberholten Verkaufsautomaten, Service und Ersatzteilen. Betreiber ist Ing. Jan Petr. Die Kontaktadresse lautet Kaštanová 489/34, 620 00 Brno, Tschechien. Das Angebot für ein konkretes Gerät erstellen wir auf Grundlage einer unverbindlichen Anfrage.",
     "heading": "Wissenswertes vor der Automatenwahl",
     "intro": "Die Antworten beziehen sich auf das Angebot von Vendoplus. Ausstattung, Zustand, Preis und Verfügbarkeit des konkreten Geräts bestätigen wir in unserer Antwort auf Ihre Anfrage.",
