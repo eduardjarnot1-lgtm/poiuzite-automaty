@@ -65,7 +65,7 @@ const published = (c, slug) => {
 /* ---------- language switch ----------
    Native names (Čeština, Deutsch, Slovenčina); the header shows the codes with the full name for
    assistive technology, the mobile menu the full names. Each link leads to the same page in the
-   other language; assets/js/lang.js adds the filters, the position on the page and form values. */
+   other language; assets/js/lang.js adds the filters and form values. The translated page opens at the top. */
 export function langSwitch(c, { full = false } = {}) {
   const cur = getLang();
   // the 404 page links to the German and Slovak homepages in its text instead
@@ -154,6 +154,10 @@ export function footer(c) {
   </div>
   <div class="wrap footer-base">
     <nav aria-label="Právní informace"><ul class="footer-legal">${LEGAL_NAV.map(([path, label]) => html`<li><a href="${c.url(path)}">${label}</a></li>`)}</ul></nav>
+    <section class="footer-settings" aria-label="Jazyk webu">
+      <h2 class="footer-title">Jazyk webu</h2>
+      ${langSwitch(c, { full: true })}
+    </section>
     <p class="footer-operator">© ${new Date().getFullYear()} ${kesc(c.site.name)} · Provozovatel: ${c.site.operator?.legalName ? kesc(c.site.operator.legalName) : ph('doplníme')}, IČO ${ct.companyId ? kesc(ct.companyId) : ph('doplníme')}, sídlo ${c.site.operator?.registeredOffice ? kesc(c.site.operator.registeredOffice) : ph('doplníme')}${c.site.operator?.register ? html`, ${kesc(c.site.operator.register)}` : ''}</p>
   </div>
 </footer>`;
@@ -297,13 +301,13 @@ export function productCard(c, p, { headingLevel = 3, order = 0 } = {}) {
   <div class="card-body">
     <div class="card-badges">${conditionBadge(c, p)}</div>
     ${makerLine(p) && html`<p class="card-maker">${kesc(makerLine(p))}</p>`}
-    <${h} class="card-title"><a href="${href}">${kesc(p.name)}</a></${h}>
+    <${h} class="card-title"><a href="${href}">${kesc(tt(p.name))}</a></${h}>
     <p class="card-summary">${summaryHtml(p)}</p>
     ${keySpecs.length > 0 && html`<dl class="card-specs">${keySpecs.map((s) => html`<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`)}</dl>`}
     ${p.availability && html`<p class="card-avail">${esc(p.availability)}</p>`}
     <div class="card-foot">
       ${priceSlot(c, p, 'card')}
-      <a class="text-link" href="${href}">Detail automatu${ARROW}<span class="visually-hidden">: ${kesc(p.name)}</span></a>
+      <a class="text-link" href="${href}">Detail automatu${ARROW}<span class="visually-hidden">: ${kesc(tt(p.name))}</span></a>
     </div>
   </div>
 </li>`;
@@ -339,7 +343,7 @@ export function enquiryForm(c, { id = 'poptavka', title = 'Poptávka', intro, ki
     <input type="hidden" name="jazyk" value="${esc(getLang())}">
     <input type="hidden" name="automat" value="${product ? esc(`${product.name} (${product.id})`) : ''}">
     <p class="hp"><label>Nevyplňujte <input name="firma-web" tabindex="-1" autocomplete="off"></label></p>
-    ${product && html`<p class="form-about">Poptávka automatu: <strong>${kesc(product.name)}</strong></p>`}
+    ${product && html`<p class="form-about">Poptávka automatu: <strong>${kesc(tt(product.name))}</strong></p>`}
     <div class="form-grid">
       <div class="field">
         <label for="${f('jmeno')}">Jméno a příjmení ${nameRequired ? '<span class="req" aria-hidden="true">*</span>' : '<span class="opt">(nepovinné)</span>'}</label>
@@ -432,7 +436,7 @@ ${c.proto
   // the prototype renders saved changes first, then loads the page scripts itself
   ? c.proto.foot(c, ['assets/js/site.js', 'assets/js/lang.js', ...scripts].map((s) => c.url(s)))
   : html`<script src="${c.url('assets/js/site.js')}" defer></script>
-<script src="${c.url('assets/js/lang.js')}" defer></script>
+<script src="${c.url('assets/js/lang.js')}?v=2" defer></script>
 ${scripts.map((s) => html`<script src="${c.url(s)}" defer></script>\n`)}`}</body>
 </html>
 `);

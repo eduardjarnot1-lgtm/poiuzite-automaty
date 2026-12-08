@@ -448,7 +448,7 @@ export function product(c, p) {
     ogImage: p.images[0]?.src,
     body: html`
 <div class="wrap product-crumbs">
-  ${breadcrumbs(c, [['automaty/', 'Nabídka automatů'], [`automaty/${cat.slug}/`, cat.name], [productPath(p), keep(p.name)]])}
+  ${breadcrumbs(c, [['automaty/', 'Nabídka automatů'], [`automaty/${cat.slug}/`, cat.name], [productPath(p), keep(tt(p.name))]])}
 </div>
 <article class="product">
   <div class="wrap product-top">
@@ -464,7 +464,7 @@ export function product(c, p) {
     <div class="product-summary">
       <div class="card-badges">${sold ? '<span class="badge badge-sold">Prodáno</span>' : conditionBadge(c, p)}</div>
       ${maker && html`<p class="product-maker">${kesc(maker)}</p>`}
-      <h1>${kesc(p.name)}</h1>
+      <h1>${kesc(tt(p.name))}</h1>
       ${sold && html`<div class="notice notice-sold" role="note">${INFO}<p><strong>Tento automat je už prodaný.</strong> ${related.length ? 'Podobné automaty najdete níže na této stránce, ' : ''}celou nabídku najdete v kategorii <a href="${c.url(`automaty/${cat.slug}/`)}">${esc(cat.name)}</a>.</p></div>`}
       <p class="product-lead">${summaryHtml(p)}</p>
       ${desc.fallback && czechOnlyNote()}
@@ -496,7 +496,7 @@ export function product(c, p) {
     <section class="detail-box" aria-labelledby="parametry">
       <h2 id="parametry">Technické parametry</h2>
       ${(p.manufacturer || p.model || filled.length > 0) && html`<table class="spec-table">
-        <caption class="visually-hidden">Technické parametry: ${kesc(p.name)}</caption>
+        <caption class="visually-hidden">Technické parametry: ${kesc(tt(p.name))}</caption>
         <tbody>
           ${p.manufacturer && html`<tr><th scope="row">Výrobce</th><td>${kesc(p.manufacturer)}</td></tr>`}
           ${p.model && html`<tr><th scope="row">Model</th><td>${kesc(p.model)}</td></tr>`}
@@ -818,7 +818,7 @@ export function contact(c) {
       <li class="contact-card"><h2>Telefon</h2>${phoneLink(c, 'contact-big')}</li>
       <li class="contact-card"><h2>E-mail</h2>${emailLink(c, 'contact-big')}</li>
       <li class="contact-card"><h2>Adresa</h2><p>${ct.address ? kesc(ct.address) : ph('Adresa doplníme')}</p>
-        <p class="muted">${ct.hours ? esc(ct.hours) : ph('Otevírací doba doplníme')}</p></li>
+        <p class="muted">${ct.hours ? esc(ct.hours) : 'Návštěvu si prosím domluvte předem.'}</p></li>
     </ul>
   </div>
 </section>
@@ -894,7 +894,7 @@ export function guide(c) {
     order: listed.map((p) => p.id),
     related: c.site.related ? { name: c.site.related.name, url: c.site.related.machinesUrl } : null,
     products: listed.map((p) => ({
-      id: p.id, name: p.name, category: p.category, status: p.status, deletedAt: p.deletedAt, placeholder: p.placeholder,
+      id: p.id, name: stripMarks(tt(p.name)), category: p.category, status: p.status, deletedAt: p.deletedAt, placeholder: p.placeholder,
       availability: p.availability, price: p.price, discount: p.discount, specs: p.specs, paymentSystems: p.paymentSystems,
     })),
   };

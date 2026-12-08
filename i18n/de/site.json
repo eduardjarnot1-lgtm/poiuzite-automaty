@@ -371,5 +371,11 @@
  "Prohlédněte si řešení výdeje chlazených a mražených jídel pro firmy a nepřetržité provozy.": "Sehen Sie sich Lösungen zur Ausgabe gekühlter und tiefgekühlter Mahlzeiten für Unternehmen und Betriebe im Dauerbetrieb an.",
  "Prohlédnout možnosti stravování <1>↗</1><2> (otevře se v nové kartě)</2>": "Verpflegungslösungen ansehen <1>↗</1><2> (öffnet in einem neuen Tab, Website auf Tschechisch)</2>",
  "stravovaciautomaty.cz": "stravovaciautomaty.cz · Website auf Tschechisch",
- "Firemní stravování — <1/> <2>↗</2><3> (otevře se v nové kartě)</3>": "Betriebsverpflegung — <1/> <2>↗</2><3> (öffnet in einem neuen Tab, Website auf Tschechisch)</3>"
+ "Firemní stravování — <1/> <2>↗</2><3> (otevře se v nové kartě)</3>": "Betriebsverpflegung — <1/> <2>↗</2><3> (öffnet in einem neuen Tab, Website auf Tschechisch)</3>",
+ "IČO: <1/>": "Identifikationsnummer (IČO): <1/>",
+ "© {0} <1/> · Provozovatel: <2/>, IČO <3/>, sídlo <4/>": "© {0} <1/> · Betreiber: <2/>, IČO <3/>, Sitz <4/>",
+ "Návštěvu si prosím domluvte předem.": "Bitte vereinbaren Sie Ihren Besuch im Voraus.",
+ "AHT – automat na mražené zboží": "AHT – Automat für Tiefkühlware",
+ "Fastcorp – automat na mražené zboží": "Fastcorp – Automat für Tiefkühlware",
+ "© {0} <1/> · Provozovatel: <2/>, IČO <3/>, sídlo <4/>, <5/>": "© {0} <1/> · Betreiber: <2/>, IČO <3/>, Sitz <4/>, <5/>"
 }
