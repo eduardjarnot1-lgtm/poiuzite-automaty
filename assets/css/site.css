@@ -1568,3 +1568,7 @@ html:lang(de) :is(input, textarea, select, code, .lang-switch, .logo, .btn) { -w
 .footer-catering a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .footer-catering a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (pointer: coarse) { .footer-catering a, .site-footer .footer-catering a { display: inline-flex; align-items: center; min-height: 44px; } }
+
+/* Footer language settings stay available at every viewport width. */
+.footer-settings { width: min(100%, 28rem); }
+.footer-settings .lang-switch-full a { padding-inline: 8px; }

@@ -154,6 +154,10 @@ export function footer(c) {
   </div>
   <div class="wrap footer-base">
     <nav aria-label="Právní informace"><ul class="footer-legal">${LEGAL_NAV.map(([path, label]) => html`<li><a href="${c.url(path)}">${label}</a></li>`)}</ul></nav>
+    <section class="footer-settings" aria-label="Jazyk webu">
+      <h2 class="footer-title">Jazyk webu</h2>
+      ${langSwitch(c, { full: true })}
+    </section>
     <p class="footer-operator">© ${new Date().getFullYear()} ${kesc(c.site.name)} · Provozovatel: ${c.site.operator?.legalName ? kesc(c.site.operator.legalName) : ph('doplníme')}, IČO ${ct.companyId ? kesc(ct.companyId) : ph('doplníme')}, sídlo ${c.site.operator?.registeredOffice ? kesc(c.site.operator.registeredOffice) : ph('doplníme')}${c.site.operator?.register ? html`, ${kesc(c.site.operator.register)}` : ''}</p>
   </div>
 </footer>`;
