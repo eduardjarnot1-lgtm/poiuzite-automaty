@@ -1,6 +1,6 @@
 // Language switch (Čeština / Deutsch / Slovenčina). The links already lead to the same page in the
 // other language; this adds what the visitor had on the page: the filters and sorting in the
-// address (?…), the place on the page (#…) and what they typed into forms. Form values travel in
+// address (?…) and what they typed into forms. Each language version opens at the top. Form values travel in
 // sessionStorage for the moment of the switch and are deleted as soon as the new page reads them;
 // nothing is submitted and no workflow is reset.
 // Nothing is remembered between visits: the address alone decides the language, so a link to any
@@ -42,9 +42,9 @@
     if (a.getAttribute('aria-current')) return;
     const to = new URL(a.href, location.href);
     to.search = location.search;
-    to.hash = location.hash;
+    to.hash = '';
     try {
-      sessionStorage.setItem(CARRY, JSON.stringify({ to: to.pathname, forms: collect(), y: location.hash ? null : Math.round(window.scrollY) }));
+      sessionStorage.setItem(CARRY, JSON.stringify({ to: to.pathname, forms: collect() }));
     } catch (err) { /* values stay behind */ }
     location.href = to.href;
   });
@@ -74,10 +74,13 @@
 
   if (carry) {
     for (const form of document.forms) if (!form.hasAttribute('data-guide-form')) restore(form);
-    if (carry.y != null) window.scrollTo(0, carry.y);
-    // focus stays on the language switch; the change is announced once, quietly
-    const current = [...document.querySelectorAll('.lang-switch a[aria-current]')].find((el) => el.offsetParent !== null);
-    current?.focus({ preventScroll: true });
+    // Put both the viewport and keyboard focus at the beginning of the translated content.
+    const heading = document.querySelector('main h1, h1');
+    if (heading) {
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     const say = document.createElement('p');
     say.className = 'visually-hidden';
     say.setAttribute('role', 'status');

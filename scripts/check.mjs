@@ -47,7 +47,9 @@ for (const file of files) {
   for (const m of src.matchAll(/\s(?:href|src|data-src|poster|data-full)="([^"]+)"/g)) {
     const url = m[1];
     if (/^(https?:|mailto:|tel:|data:)/.test(url)) continue;
-    const [path, hash] = url.split('#');
+    const [reference, hash] = url.split('#');
+    // Query parameters version assets or filter pages; they are not part of a disk filename.
+    const path = reference.split('?')[0];
     let target;
     if (!path) target = file;
     else if (path.startsWith('/')) {
