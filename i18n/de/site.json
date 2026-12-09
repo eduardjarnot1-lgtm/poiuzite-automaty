@@ -377,5 +377,7 @@
  "Návštěvu si prosím domluvte předem.": "Bitte vereinbaren Sie Ihren Besuch im Voraus.",
  "AHT – automat na mražené zboží": "AHT – Automat für Tiefkühlware",
  "Fastcorp – automat na mražené zboží": "Fastcorp – Automat für Tiefkühlware",
- "© {0} <1/> · Provozovatel: <2/>, IČO <3/>, sídlo <4/>, <5/>": "© {0} <1/> · Betreiber: <2/>, IČO <3/>, Sitz <4/>, <5/>"
+ "© {0} <1/> · Provozovatel: <2/>, IČO <3/>, sídlo <4/>, <5/>": "© {0} <1/> · Betreiber: <2/>, IČO <3/>, Sitz <4/>, <5/>",
+ "Prohlédnout repasované automaty": "Generalüberholte Automaten ansehen",
+ "<1>Prohlédnout repasované automaty</1> <2>Poradit s výběrem</2>": "<1>Generalüberholte Automaten ansehen</1> <2>Hilfe bei der Auswahl</2>"
 }

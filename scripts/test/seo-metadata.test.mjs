@@ -63,7 +63,8 @@ test('sold machines do not invite a price enquiry for the sold unit', () => {
 test('homepage copy prioritizes refurbishment and explains the spaced brand in every language', () => {
   const answers = load('buying-answers');
   for (const [lang, word] of Object.entries({cs: 'Repasované', sk: 'Repasované', de: 'Generalüberholte'})) {
-    assert.ok(seo[lang].pages[''][0].startsWith(word));
+    assert.ok(seo[lang].pages['repasovane-automaty/'][0].startsWith(word));
+    assert.notEqual(seo[lang].pages[''][0], seo[lang].pages['repasovane-automaty/'][0]);
     assert.ok(answers[lang].home.title.startsWith(word));
     assert.ok(answers[lang].home.lead.includes('Vendoplus (Vendo Plus)'));
   }

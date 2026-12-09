@@ -163,7 +163,7 @@ export function home(c) {
       <h1 id="hero-title">${kesc(c.buyingAnswers[c.lang].home.title)}</h1>
       <p class="hero-lead">${kesc(c.buyingAnswers[c.lang].home.lead)}</p>
       <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="#nabidka">Prohlédnout nabídku</a>
+        <a class="btn btn-primary btn-lg" href="${c.url('repasovane-automaty/')}">Prohlédnout repasované automaty</a>
         <a class="btn btn-secondary btn-lg" href="${c.url(GUIDE_PATH)}">Poradit s výběrem</a>
       </div>
       <ul class="hero-points">
@@ -191,7 +191,8 @@ export function home(c) {
       </div>
       <a class="text-link" href="${c.url('automaty/')}">Všechny kategorie ${ARROW}</a>
     </div>
-    ${machines.length > 0 && html`${listingNotice(machines)}${catalogue(c, machines, { headingLevel: 3, label: 'Zveřejněné automaty', categories: true })}`}
+    ${machines.length > 0 && productGrid(c, machines.slice(0, 3), { headingLevel: 3, label: 'Zveřejněné automaty' })}
+    <p><a class="btn btn-primary" href="${c.url('repasovane-automaty/')}">Prohlédnout repasované automaty</a></p>
   </div>
 </section>
 
@@ -548,7 +549,6 @@ ${ld && html`<script type="application/ld+json">${JSON.stringify(ld).replace(/</
 
 export function refurbished(c) {
   const list = ordered(c, c.products.filter((p) => isListed(p) && (p.condition === 'repasovany')));
-  const main = c.categories.find((x) => x.featured) || c.categories[0];
   const v = (f) => c.url(`assets/video/${f}`);
   return {
     title: 'Repasované automaty',
@@ -570,11 +570,24 @@ export function refurbished(c) {
 <div class="page-head">
   <div class="wrap">
     ${breadcrumbs(c, [['repasovane-automaty/', 'Repasované automaty']])}
+    <p class="eyebrow">${kesc(c.site.name + ' (Vendo Plus)')}</p>
     <h1>Repasované automaty</h1>
     <p class="lead">Automaty z nabídky prošly kompletní repasí. Jsou vyčištěné a odzkoušené. Poskytujeme na ně záruku 12 měsíců.</p>
     ${serviceSubnav(c)}
   </div>
 </div>
+
+<section class="section section-tight" id="nabidka" aria-labelledby="refurb-list">
+  <div class="wrap">
+    <h2 id="refurb-list">Repasované automaty v nabídce</h2>
+    ${list.length
+      ? html`${listingNotice(list)}${catalogue(c, list, { headingLevel: 3, label: 'Repasované automaty', categories: true })}`
+      : html`<div class="empty-state is-plain">
+          <p>Momentálně nemáme zveřejněné žádné automaty po kompletní repasi. Stav každého automatu najdete u jeho popisu v katalogu.</p>
+          <a class="btn btn-primary" href="${c.url('automaty/')}">Prohlédnout všechny automaty</a>
+        </div>`}
+  </div>
+</section>
 
 <section class="section section-tight" aria-labelledby="stavy">
   <div class="wrap">
@@ -635,7 +648,7 @@ export function refurbished(c) {
         <!-- 23.7 s to the end: the complete machine -->
         <article class="scrub-panel scrub-closing" data-from="23.7">
           <h3>Připravený na další provoz.</h3>
-          <a class="btn btn-primary btn-lg" href="${c.url(`automaty/${main.slug}/`)}">Prohlédnout dostupné automaty ${ARROW}</a>
+          <a class="btn btn-primary btn-lg" href="#nabidka">Prohlédnout dostupné automaty ${ARROW}</a>
         </article>
       </div>
 
@@ -657,17 +670,7 @@ export function refurbished(c) {
   </div>
 </section>
 
-<section class="section" aria-labelledby="refurb-list">
-  <div class="wrap">
-    <h2 id="refurb-list">Repasované automaty v nabídce</h2>
-    ${list.length
-      ? catalogue(c, list, { headingLevel: 3, label: 'Repasované automaty' })
-      : html`<div class="empty-state is-plain">
-          <p>Momentálně nemáme zveřejněné žádné automaty po kompletní repasi. Stav každého automatu najdete u jeho popisu v katalogu.</p>
-          <a class="btn btn-primary" href="${c.url('automaty/')}">Prohlédnout všechny automaty</a>
-        </div>`}
-  </div>
-</section>
+
 
 <div class="section section-alt"><div class="wrap">
   ${enquiryForm(c, { title: 'Poptat repasovaný automat', intro: 'Napište, jaký automat hledáte. Ozveme se s nabídkou.', kind: 'repasovany automat' })}

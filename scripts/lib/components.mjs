@@ -17,7 +17,7 @@ const MAIL = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentC
 export const logo = (c) => {
   const text = c.site.logoTextI18n?.[getLang()] || c.site.logoText;
   return html`<a class="logo" href="${c.url('')}" aria-label="${kesc(c.site.name + ' – ' + text)}, úvodní stránka">
-  <svg viewBox="0 0 32 32" aria-hidden="true">${LEAF}</svg><span class="logo-text" lang="${getLang()}" translate="no"><span class="logo-name">${esc(c.site.name)}</span><span class="logo-descriptor">${esc(text)}</span></span></a>`;
+  <svg viewBox="0 0 32 32" aria-hidden="true">${LEAF}</svg><span class="logo-text" lang="${getLang()}" translate="no"><span class="logo-name">${esc(c.site.name)} </span><span class="logo-descriptor">· ${esc(text)}</span></span></a>`;
 };
 
 /* ---------- contact details: links when set, marked gaps when not ---------- */
