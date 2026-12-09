@@ -1,9 +1,9 @@
 {
   "cs": {
     "pages": {
-      "": ["Repasované a použité automaty", "Vendoplus (Vendo Plus): repasované prodejní automaty na kávu, nápoje i občerstvení se zárukou 12 měsíců. Prohlédněte si nabídku a nezávazně poptejte cenu."],
+      "": ["Prodej a servis prodejních automatů", "Vendoplus (Vendo Plus): repasované prodejní automaty na kávu, nápoje i občerstvení se zárukou 12 měsíců. Prohlédněte si nabídku a nezávazně poptejte cenu."],
       "automaty/": ["Nabídka repasovaných a použitých automatů", "Prohlédněte si nabídku repasovaných a použitých automatů na kávu, nápoje, občerstvení i mražené zboží. Cenu a dostupnost potvrdíme na dotaz."],
-      "repasovane-automaty/": ["Repasované automaty se zárukou 12 měsíců", "Prodejní automaty po kompletní repasi, vyčištění a odzkoušení se zárukou 12 měsíců. Podívejte se, jak automaty připravujeme, a poptejte nabídku."],
+      "repasovane-automaty/": ["Repasované prodejní automaty se zárukou", "Vendoplus (Vendo Plus): nabídka repasovaných automatů na kávu, nápoje a občerstvení se zárukou 12 měsíců. Vyberte model a nezávazně poptejte cenu."],
       "servis/": ["Servis a opravy prodejních automatů", "Potřebujete opravit prodejní automat? Napište výrobce, model a popis závady. Domluvíme další postup pro opravu, servis nebo pravidelnou údržbu."],
       "nahradni-dily/": ["Náhradní díly pro prodejní automaty", "Poptávejte náhradní díly a příslušenství pro prodejní automaty. Napište výrobce, model a potřebný díl. Ověříme jeho dostupnost a cenu."],
       "realizace/": ["Realizace a fotografie prodejních automatů", "Prohlédněte si fotografie prodejních automatů, jejich instalací a polepů. Inspirujte se realizacemi a nezávazně poptejte automat pro svůj provoz."],
@@ -26,9 +26,9 @@
   },
   "sk": {
     "pages": {
-      "": ["Repasované a použité automaty", "Vyberte si repasované nápojové, špirálové a karuselové automaty so zárukou 12 mesiacov. Prezrite si ponuku a nezáväzne si vyžiadajte cenu."],
+      "": ["Predaj a servis predajných automatov", "Vyberte si repasované nápojové, špirálové a karuselové automaty so zárukou 12 mesiacov. Prezrite si ponuku a nezáväzne si vyžiadajte cenu."],
       "automaty/": ["Ponuka repasovaných a použitých automatov", "Prezrite si ponuku repasovaných a použitých automatov na kávu, nápoje, občerstvenie aj mrazený tovar. Cenu a dostupnosť potvrdíme na dopyt."],
-      "repasovane-automaty/": ["Repasované automaty so zárukou 12 mesiacov", "Predajné automaty po kompletnej repasácii, vyčistení a odskúšaní so zárukou 12 mesiacov. Pozrite sa, ako automaty pripravujeme, a vyžiadajte si ponuku."],
+      "repasovane-automaty/": ["Repasované predajné automaty so zárukou", "Vendoplus (Vendo Plus): ponuka repasovaných automatov na kávu, nápoje a občerstvenie so zárukou 12 mesiacov. Vyberte model a nezáväzne si vyžiadajte cenu."],
       "servis/": ["Servis a opravy predajných automatov", "Potrebujete opraviť predajný automat? Napíšte výrobcu, model a opis poruchy. Dohodneme ďalší postup pri oprave, servise alebo pravidelnej údržbe."],
       "nahradni-dily/": ["Náhradné diely pre predajné automaty", "Vyžiadajte si náhradné diely a príslušenstvo pre predajné automaty. Napíšte výrobcu, model a potrebný diel. Overíme jeho dostupnosť a cenu."],
       "realizace/": ["Realizácie a fotografie predajných automatov", "Prezrite si fotografie predajných automatov, ich inštalácií a polepov. Inšpirujte sa realizáciami a nezáväzne si vyžiadajte automat pre svoju prevádzku."],
@@ -51,9 +51,9 @@
   },
   "de": {
     "pages": {
-      "": ["Generalüberholte und gebrauchte Automaten", "Entdecken Sie generalüberholte Getränke-, Spiral- und Karussellautomaten mit 12 Monaten Garantie. Modelle ansehen und unverbindlich Preise anfragen."],
+      "": ["Verkauf und Service von Verkaufsautomaten", "Entdecken Sie generalüberholte Getränke-, Spiral- und Karussellautomaten mit 12 Monaten Garantie. Modelle ansehen und unverbindlich Preise anfragen."],
       "automaty/": ["Gebrauchte Automaten – Modelle im Überblick", "Entdecken Sie generalüberholte und gebrauchte Automaten für Kaffee, Getränke, Snacks und Tiefkühlware. Preis und Verfügbarkeit bestätigen wir auf Anfrage."],
-      "repasovane-automaty/": ["Generalüberholte Automaten mit 12 Monaten Garantie", "Verkaufsautomaten nach vollständiger Generalüberholung, Reinigung und Prüfung mit 12 Monaten Garantie. Mehr zur Aufbereitung erfahren und Angebot anfragen."],
+      "repasovane-automaty/": ["Generalüberholte Verkaufsautomaten mit Garantie", "Vendoplus (Vendo Plus): generalüberholte Automaten für Kaffee, Getränke und Snacks mit 12 Monaten Garantie. Modell auswählen und unverbindlich den Preis anfragen."],
       "servis/": ["Service und Reparatur von Verkaufsautomaten", "Benötigt Ihr Verkaufsautomat eine Reparatur? Nennen Sie Hersteller, Modell und Fehlerbeschreibung. Wir besprechen das Vorgehen für Reparatur oder Wartung."],
       "nahradni-dily/": ["Ersatzteile für Verkaufsautomaten", "Fragen Sie Ersatzteile und Zubehör für Verkaufsautomaten an. Nennen Sie Hersteller, Modell und das benötigte Teil. Wir prüfen Verfügbarkeit und Preis."],
       "realizace/": ["Referenzen und Fotos von Verkaufsautomaten", "Sehen Sie Fotos von Verkaufsautomaten, Installationen und Folierungen. Lassen Sie sich von unseren Referenzen inspirieren und fragen Sie einen Automaten an."],
