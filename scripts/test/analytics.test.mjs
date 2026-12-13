@@ -69,7 +69,7 @@ test('wrong origin and storage denial fail closed without an explicit click', ()
   assert.equal(none.appended.length, 0);
 });
 
-function formFixture({status=200, preview=false, trap=false, invalid=false, netlify=true}={}) {
+function formFixture({status=200, preview=false, trap=false, invalid=false, netlify=true, processed=false}={}) {
   const commands = [];
   const statusEl = {focus(){}};
   const button = {textContent:'Odeslat'};
@@ -79,7 +79,7 @@ function formFixture({status=200, preview=false, trap=false, invalid=false, netl
     querySelectorAll:()=>invalid?[field]:[],
     querySelector:s=>s==='.form-status'?statusEl:button,
     addEventListener:(type,fn)=>handlers[type]=fn,
-    hasAttribute:a=>a==='data-preview'?preview:a==='data-netlify'&&netlify,
+    hasAttribute:a=>a==='data-preview'?preview:((a==='data-netlify'&&!processed)||(a==='data-enquiry-netlify'))&&netlify,
     replaceChildren:()=>commands.push('done'),
     action:'/dekujeme/',
     dataset:{},
@@ -104,4 +104,10 @@ test('normal form handler emits only after a successful Netlify response and ign
     await x.submit();
     assert.deepEqual(x.commands,want);
   }
+});
+
+test('Netlify-processed forms keep lead tracking after data-netlify is removed', async () => {
+  const f = formFixture({processed: true});
+  await f.submit();
+  assert.deepEqual(f.commands, ['post', 'done', 'vendoplus:enquiry-sent']);
 });

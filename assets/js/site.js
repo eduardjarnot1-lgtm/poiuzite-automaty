@@ -116,7 +116,8 @@
       const label = button.textContent;
       button.textContent = T('Odesílám…');
       try {
-        const netlify = form.hasAttribute('data-netlify');
+        // Netlify removes data-netlify during publishing; our runtime marker survives.
+        const netlify = form.hasAttribute('data-enquiry-netlify') || form.hasAttribute('data-netlify');
         const res = await fetch(form.action, netlify
           ? { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() }
           : { method: 'POST', headers: { Accept: 'application/json' }, body: data });

@@ -326,7 +326,7 @@ export function enquiryForm(c, { id = 'poptavka', title = 'Poptávka', intro, ki
   const endpoint = c.site.forms.endpoint;
   const attrs = endpoint
     ? `action="${esc(endpoint)}"`
-    : `action="${c.url('dekujeme/')}" data-netlify="true" netlify-honeypot="firma-web"`;
+    : `action="${c.url('dekujeme/')}" data-netlify="true" data-enquiry-netlify netlify-honeypot="firma-web"`;
   const f = (name) => `${id}-${name}`;
   return html`<section class="enquiry" id="${id}" aria-labelledby="${f('title')}">
   <div class="enquiry-head">
@@ -432,7 +432,7 @@ ${ogAlt}${canonical && html`<meta property="og:url" content="${esc(canonical)}">
 <link rel="icon" href="${c.url('assets/img/favicon.png')}" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="${c.url('assets/img/apple-touch-icon.png')}" sizes="180x180">
 <link rel="stylesheet" href="${c.url('assets/fonts/fonts.css')}">
-<link rel="stylesheet" href="${c.url('assets/css/site.css')}">
+<link rel="stylesheet" href="${c.url('assets/css/site.css')}?v=ga4-2">
 ${head}<script>document.documentElement.classList.add('js')</script>${lang !== 'cs' && html`\n<script src="${c.url(`assets/js/i18n/${lang}.js`)}"></script>`}${c.proto && '\n' + c.proto.head(c)}
 </head>
 <body class="${['has-backdrop', bodyClass].filter(Boolean).join(' ')}">
@@ -447,7 +447,7 @@ ${cookieConsent || ''}
 ${c.proto
   // the prototype renders saved changes first, then loads the page scripts itself
   ? c.proto.foot(c, ['assets/js/site.js', 'assets/js/lang.js', ...scripts].map((s) => c.url(s)))
-  : html`<script src="${c.url('assets/js/site.js')}" defer></script>
+  : html`<script src="${c.url('assets/js/site.js')}?v=ga4-2" defer></script>
 <script src="${c.url('assets/js/lang.js')}?v=2" defer></script>
 ${scripts.map((s) => html`<script src="${c.url(s)}" defer></script>\n`)}`}</body>
 </html>
