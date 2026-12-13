@@ -195,6 +195,7 @@ for (const lang of LANGS) {
     const c = {
       site, seo, buyingAnswers, categories, products, page: route, url, explicitIndex, formPreview: prototype || offline, ...(prototype && { proto }),
       lang, pagePath, logicalPath: route.path,
+      analyticsId: env === "production" && base === site.baseUrl && /^G-[A-Z0-9]+$/.test(site.analyticsMeasurementId || "") ? site.analyticsMeasurementId : null,
       // absolute production URL of a Czech address in this language (structured data, og:image)
       absUrl: absPath && ((target = '') => absPath(router.localize(target, lang, { strict: true }))),
       canonical: absPath && own ? absPath(pagePath) : null,

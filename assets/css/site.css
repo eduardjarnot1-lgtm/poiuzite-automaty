@@ -1572,3 +1572,34 @@ html:lang(de) :is(input, textarea, select, code, .lang-switch, .logo, .btn) { -w
 /* Footer language settings stay available at every viewport width. */
 .footer-settings { width: min(100%, 28rem); }
 .footer-settings .lang-switch-full a { padding-inline: 8px; }
+
+/* Analytics consent: both choices are equally prominent. */
+.cookie-consent {
+  position: fixed;
+  inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  z-index: 45;
+  max-width: 32rem;
+  margin-left: auto;
+  max-height: 70vh;
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid #769288;
+  border-radius: .75rem;
+  background: #fff;
+  color: #172f27;
+  box-shadow: 0 .4rem 1.8rem #16352c24;
+}
+.cookie-consent[hidden], .cookie-settings[hidden] { display: none; }
+.cookie-consent h2 { font-size: 1.15rem; margin: 0 0 .35rem; }
+.cookie-consent p { margin: 0 0 .55rem; }
+.cookie-consent-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.cookie-consent-actions button { min-height: 2.75rem; }
+.cookie-settings {
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}

@@ -1,0 +1,18 @@
+{
+  "Nastavení cookies": "Cookie-Einstellungen",
+  "Analytické cookies": "Analyse-Cookies",
+  "S vaším souhlasem měříme návštěvnost a úspěšně odeslané poptávky. Bez souhlasu web i formulář fungují stejně.": "Mit Ihrer Einwilligung messen wir Besuche und erfolgreich gesendete Anfragen. Ohne Einwilligung funktionieren Website und Formular unverändert.",
+  "Podrobnosti o cookies": "Details zu Cookies",
+  "Odmítnout analytiku": "Analyse ablehnen",
+  "Povolit analytiku": "Analyse erlauben",
+  "Informace o úložišti, volitelné analytice a změně souhlasu.": "Informationen zum Speicher, zur optionalen Analyse und zur Änderung der Einwilligung.",
+  "Google Analytics se načte pouze po vašem souhlasu.": "Google Analytics wird erst nach Ihrer Einwilligung geladen.",
+  "Volbu analytiky ukládáme v prohlížeči. Analytika není nutná pro zobrazení webu ani odeslání poptávky.": "Wir speichern die Auswahl zur Analyse im Browser. Die Analyse ist weder für die Anzeige der Website noch für das Senden einer Anfrage erforderlich.",
+  "Uloží volbu analytiky, včetně odmítnutí.": "Speichert die Auswahl zur Analyse, einschließlich der Ablehnung.",
+  "Zhruba šest měsíců": "Etwa sechs Monate",
+  "Měření návštěvnosti a úspěšně odeslaných poptávek.": "Messung von Besuchen und erfolgreich gesendeten Anfragen.",
+  "Jen po souhlasu": "Nur nach Einwilligung",
+  "Souhlas můžete kdykoli změnit tlačítkem „Nastavení cookies“ v patičce. Po odmítnutí se analytika nenačítá.": "Sie können Ihre Einwilligung jederzeit über „Cookie-Einstellungen“ in der Fußzeile ändern. Nach einer Ablehnung wird die Analyse nicht geladen.",
+  "Google Analytics používáme jen s vaším souhlasem k měření návštěv a úspěšně odeslaných poptávek. Google při měření dostává technické identifikátory a údaje o návštěvě a události. Jméno, e-mail, telefon ani text z formuláře do analytiky neposíláme.": "Wir verwenden Google Analytics nur mit Ihrer Einwilligung, um Besuche und erfolgreich gesendete Anfragen zu messen. Google erhält bei der Messung technische Kennungen sowie Besuchs- und Ereignisdaten. Name, E-Mail, Telefonnummer und Formulartext senden wir nicht an die Analyse.",
+  "Písma a videa jsou uložena přímo na našem webu. Analytické skripty od Googlu se načítají pouze po souhlasu.": "Schriftarten und Videos werden direkt auf unserer Website gespeichert. Analyseskripte von Google werden erst nach Ihrer Einwilligung geladen."
+}

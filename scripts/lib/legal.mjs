@@ -275,7 +275,7 @@ ${sec('predani', 'Předání mimo EU', html`
 <p>Netlify a Akismet zpracovávají údaje v USA. Netlify uvádí, že je certifikován podle rámce EU-USA pro ochranu osobních údajů (EU-U.S. Data Privacy Framework), pro který Evropská komise přijala rozhodnutí o odpovídající ochraně; jinak se použijí standardní smluvní doložky EU. ${ph('U Akismet (Automattic) a u poskytovatele e-mailu ověříme a doplníme použitý mechanismus.')}</p>`)}
 ${sec('neprovadime', 'Co neděláme', html`
 <ul>
-  <li>Nepoužíváme analytické, reklamní ani sledovací nástroje a cookies. Podrobnosti najdete na stránce <a href="${c.url('cookies/')}">Cookies a úložiště</a>.</li>
+  ${c.analyticsId ? html`<li>Google Analytics používáme jen s vaším souhlasem k měření návštěv a úspěšně odeslaných poptávek. Google při měření dostává technické identifikátory a údaje o návštěvě a události. Jméno, e-mail, telefon ani text z formuláře do analytiky neposíláme.</li>` : html`<li>Nepoužíváme analytické, reklamní ani sledovací nástroje a cookies. Podrobnosti najdete na stránce <a href="${c.url('cookies/')}">Cookies a úložiště</a>.</li>`}
   <li>Neposíláme newslettery ani obchodní sdělení.</li>
   <li>Nerozhodujeme o vás automatizovaně a neprofilujeme vás. Automatická kontrola spamu jen třídí zprávy a nemá pro vás právní ani obdobné účinky.</li>
 </ul>`)}
@@ -300,18 +300,19 @@ export function cookies(c) {
   const toc = [['shrnuti', 'Shrnutí'], ['web', 'Co web ukládá'], ['tretistrany', 'Obsah třetích stran'], ['hosting', 'Hosting'], ...(c.proto ? [['nahled', 'Tento náhled webu']] : []), ['zmeny', 'Změny']];
   return legalPage(c, {
     path: 'cookies/', title: 'Cookies a úložiště prohlížeče', h1: 'Cookies a úložiště prohlížeče',
-    description: 'Web nepoužívá cookies ani jiné úložiště prohlížeče pro analytiku nebo reklamu. Přehled toho, co se ve vašem prohlížeči ukládá a proč nepotřebujeme souhlas.',
-    lead: 'Web nepoužívá analytické, reklamní ani sledovací cookies, a proto vás nežádáme o souhlas.',
+    description: c.analyticsId ? 'Informace o úložišti, volitelné analytice a změně souhlasu.' : 'Web nepoužívá cookies ani jiné úložiště prohlížeče pro analytiku nebo reklamu. Přehled toho, co se ve vašem prohlížeči ukládá a proč nepotřebujeme souhlas.',
+    lead: c.analyticsId ? 'Google Analytics se načte pouze po vašem souhlasu.' : 'Web nepoužívá analytické, reklamní ani sledovací cookies, a proto vás nežádáme o souhlas.',
     toc,
     body: html`
 ${sec('shrnuti', 'Shrnutí', html`
-<p>Cookies a podobné technologie (například localStorage) ukládají údaje ve vašem prohlížeči. Zákon vyžaduje souhlas návštěvníka, pokud nejde o uložení nezbytné pro službu, o kterou návštěvník výslovně požádal. Náš web do vašeho prohlížeče ukládá jen odpovědi z průvodce výběrem automatu (až když průvodce sami použijete, a jen do zavření karty) a jazyk webu, který sami zvolíte v přepínači jazyků. Při přepnutí jazyka se na okamžik uloží i to, co máte rozepsané ve formuláři, aby se to přeneslo na stránku v novém jazyce. Jde o uložení nezbytné pro funkce, které jste si vyžádali, proto lištu se souhlasem nezobrazujeme.</p>`)}
+${c.analyticsId ? html`<p>Volbu analytiky ukládáme v prohlížeči. Analytika není nutná pro zobrazení webu ani odeslání poptávky.</p>` : html`<p>Cookies a podobné technologie (například localStorage) ukládají údaje ve vašem prohlížeči. Zákon vyžaduje souhlas návštěvníka, pokud nejde o uložení nezbytné pro službu, o kterou návštěvník výslovně požádal. Náš web do vašeho prohlížeče ukládá jen odpovědi z průvodce výběrem automatu (až když průvodce sami použijete, a jen do zavření karty) a jazyk webu, který sami zvolíte v přepínači jazyků. Při přepnutí jazyka se na okamžik uloží i to, co máte rozepsané ve formuláři, aby se to přeneslo na stránku v novém jazyce. Jde o uložení nezbytné pro funkce, které jste si vyžádali, proto lištu se souhlasem nezobrazujeme.</p>`}`)}
 ${sec('web', 'Co web ukládá', html`
 <div class="table-wrap" role="region" tabindex="0" aria-label="Tabulka: cookies a úložiště na webu"><table class="legal-table">
   <caption class="visually-hidden">Cookies a úložiště na webu</caption>
   <thead><tr><th scope="col">Položka</th><th scope="col">Poskytovatel</th><th scope="col">Účel</th><th scope="col">Doba</th><th scope="col">Souhlas</th></tr></thead>
   <tbody>
-    <tr><td>Žádné cookies</td><td>–</td><td>Web nenastavuje žádné cookies.</td><td>–</td><td>Není potřeba</td></tr>
+    ${c.analyticsId ? html`<tr><td translate="no">vendoplus:analytics-consent:v1 (localStorage)</td><td>Náš web</td><td>Uloží volbu analytiky, včetně odmítnutí.</td><td>Zhruba šest měsíců</td><td>Není potřeba</td></tr>
+<tr><td translate="no">_ga, _ga_*</td><td translate="no">Google Analytics</td><td>Měření návštěvnosti a úspěšně odeslaných poptávek.</td><td>Zhruba šest měsíců</td><td>Jen po souhlasu</td></tr>` : html`<tr><td>Žádné cookies</td><td>–</td><td>Web nenastavuje žádné cookies.</td><td>–</td><td>Není potřeba</td></tr>`}
     <tr><td translate="no">pouzite-automaty:pruvodce (sessionStorage)</td><td>Náš web</td><td>Zapamatuje vybrané odpovědi v průvodci výběrem automatu, abyste je neztratili při otevření detailu automatu. Neobsahuje kontaktní údaje ani text, který napíšete.</td><td>Do zavření karty nebo do stisknutí „Začít znovu“</td><td>Není potřeba (nezbytné pro vyžádanou funkci)</td></tr>
     <tr><td translate="no">pa-lang-carry (sessionStorage)</td><td>Náš web</td><td>Při přepnutí jazyka přenese na stejnou stránku v novém jazyce to, co máte rozepsané ve formuláři. Nová stránka údaje hned načte a smaže. Nic se tím neodesílá.</td><td>Jen okamžik přepnutí, nejdéle do zavření karty</td><td>Není potřeba (nezbytné pro vyžádanou funkci)</td></tr>
     <tr><td>Žádné IndexedDB</td><td>–</td><td>Jinak web nic neukládá. Formulář se odešle jen po stisknutí tlačítka.</td><td>–</td><td>Není potřeba</td></tr>
@@ -319,7 +320,7 @@ ${sec('web', 'Co web ukládá', html`
 </table></div>
 <p>Prohlížeč si může běžně uložit stažené soubory webu do mezipaměti (cache), aby se stránky příště načetly rychleji. To řídí váš prohlížeč a nejde o sledování.</p>`)}
 ${sec('tretistrany', 'Obsah třetích stran', html`
-<p>Web nenačítá písma, videa, mapy ani jiný obsah ze serverů třetích stran. Písma Manrope a Source Sans 3 (licence SIL Open Font License) i všechna videa jsou uložena přímo na našem webu. Odkazy na zdroje ilustračních fotografií vedou na cizí weby a ty mohou používat vlastní cookies, až když na odkaz kliknete.</p>`)}
+${c.analyticsId ? html`<p>Písma a videa jsou uložena přímo na našem webu. Analytické skripty od Googlu se načítají pouze po souhlasu.</p>` : html`<p>Web nenačítá písma, videa, mapy ani jiný obsah ze serverů třetích stran. Písma Manrope a Source Sans 3 (licence SIL Open Font License) i všechna videa jsou uložena přímo na našem webu. Odkazy na zdroje ilustračních fotografií vedou na cizí weby a ty mohou používat vlastní cookies, až když na odkaz kliknete.</p>`}`)}
 ${sec('hosting', 'Hosting', html`
 <p>Web provozujeme u ${kesc(c.site.privacy?.hosting || 'Netlify, Inc.')}${/\.$/.test(c.site.privacy?.hosting || 'Netlify, Inc.') ? '' : '.'} ${ph('Po spuštění webu ověříme v prohlížeči, že hosting nenastavuje žádné cookies, a výsledek sem doplníme.')}</p>`)}
 ${c.proto && sec('nahled', 'Tento náhled webu', html`
@@ -335,6 +336,6 @@ ${c.proto && sec('nahled', 'Tento náhled webu', html`
 </table></div>
 <p>Jde o uložení nezbytné pro funkci, kterou sami používáte, a nic z toho se neodesílá. Na živém webu se tyto položky nepoužívají.</p>`)}
 ${sec('zmeny', 'Změny', html`
-<p>Pokud bychom někdy chtěli přidat analytiku nebo jiný nástroj, který souhlas vyžaduje, nejdřív tuto stránku upravíme a o souhlas vás požádáme předem, se stejně snadnou možností ho odmítnout. Bez souhlasu by se takový nástroj nenačetl.</p>`)}`,
+${c.analyticsId ? html`<p>Souhlas můžete kdykoli změnit tlačítkem „Nastavení cookies“ v patičce. Po odmítnutí se analytika nenačítá.</p>` : html`<p>Pokud bychom někdy chtěli přidat analytiku nebo jiný nástroj, který souhlas vyžaduje, nejdřív tuto stránku upravíme a o souhlas vás požádáme předem, se stejně snadnou možností ho odmítnout. Bez souhlasu by se takový nástroj nenačetl.</p>`}`)}`,
   });
 }
