@@ -151,3 +151,10 @@ run server redirects or return status codes.
    indexing or rankings.
 6. When the legal pages become final (`legal.status`), they become indexable and enter the sitemap
    automatically on the next build.
+
+## GA4 and enquiry measurement
+
+- The production domain and explicit analytics opt-in are required. The Google tag isn't loaded on previews, local builds served on another origin, or before consent. Visitors can change their choice from the footer. The analytics setting lives in data/site.json; set analyticsMeasurementId to null to build without the feature.
+- Verify that the configured Measurement ID belongs to the vendoplus.eu stream before publishing. The website sends generate_lead only after a successful Netlify form response with consent, without form fields. This is a client-side signal, not proof of Netlify spam classification, inbox delivery, or ad attribution.
+- In the GA4 web stream, review enhanced measurement and disable Form interactions if not needed so that generic form submits aren't confused with lead counts. Do not mark generic form_submit or thank-you pageviews as the lead conversion.
+- Before using this event for Google Ads bidding, review the privacy/cookies notices and GA settings, verify one permitted end-to-end test in Netlify and GA4 DebugView, then configure generate_lead as a GA4 key event and use one corresponding Ads conversion if desired. The website change itself creates no Ads conversion and enables no advertising consent.

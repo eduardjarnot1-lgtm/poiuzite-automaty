@@ -79,10 +79,12 @@
     const status = form.querySelector('.form-status');
     const button = form.querySelector('button[type="submit"]');
     let tried = false;
+    let submitting = false;
     fields.forEach((el) => el.addEventListener('input', () => tried && showError(el)));
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (submitting) return;
       tried = true;
       status.textContent = '';
       status.className = 'form-status';
@@ -109,6 +111,7 @@
         return;
       }
 
+      submitting = true;
       button.disabled = true;
       const label = button.textContent;
       button.textContent = T('Odesílám…');
@@ -119,7 +122,9 @@
           : { method: 'POST', headers: { Accept: 'application/json' }, body: data });
         if (!res.ok) throw new Error(res.status);
         done();
+        if (netlify) document.dispatchEvent(new Event('vendoplus:enquiry-sent'));
       } catch {
+        submitting = false;
         status.className = 'form-status is-error';
         status.textContent = T('Zprávu se nepodařilo odeslat. Zkuste to prosím znovu, nebo nás kontaktujte telefonicky či e-mailem.');
         status.focus();

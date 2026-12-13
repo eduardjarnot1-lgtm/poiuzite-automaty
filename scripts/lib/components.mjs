@@ -153,7 +153,7 @@ export function footer(c) {
     </div>
   </div>
   <div class="wrap footer-base">
-    <nav aria-label="Právní informace"><ul class="footer-legal">${LEGAL_NAV.map(([path, label]) => html`<li><a href="${c.url(path)}">${label}</a></li>`)}</ul></nav>
+    <nav aria-label="Právní informace"><ul class="footer-legal">${LEGAL_NAV.map(([path, label]) => html`<li><a href="${c.url(path)}">${label}</a></li>`)}${c.analyticsId && html`<li><button type="button" class="cookie-settings" data-cookie-settings hidden>Nastavení cookies</button></li>`}</ul></nav>
     <section class="footer-settings" aria-label="Jazyk webu">
       <h2 class="footer-title">Jazyk webu</h2>
       ${langSwitch(c, { full: true })}
@@ -403,6 +403,17 @@ export function layout(c, { title, description, body, head = '', scripts = [], b
   const og = ogImage && (/^https?:\/\//.test(ogImage) ? ogImage : c.absUrl ? c.absUrl(ogImage) : null);
   const noindex = c.noindex ?? c.page.noindex;
   const identity = websiteIdentity(c);
+  const cookieConsent = c.analyticsId && html`<section class="cookie-consent" data-cookie-consent aria-labelledby="cookie-consent-title" hidden>
+  <h2 id="cookie-consent-title">Analytické cookies</h2>
+  <p>S vaším souhlasem měříme návštěvnost a úspěšně odeslané poptávky. Bez souhlasu web i formulář fungují stejně.</p>
+  <p><a href="${c.url('cookies/')}">Podrobnosti o cookies</a></p>
+  <div class="cookie-consent-actions">
+    <button class="btn btn-secondary" type="button" data-cookie-choice="deny">Odmítnout analytiku</button>
+    <button class="btn btn-secondary" type="button" data-cookie-choice="allow">Povolit analytiku</button>
+  </div>
+</section>
+<script src="${c.url('assets/js/analytics.js')}" data-ga4-id="${esc(c.analyticsId)}" data-ga4-origin="${esc(c.site.baseUrl)}" defer></script>`;
+
   return finish(html`<!doctype html>
 <html lang="${lang}">
 <head>
@@ -432,6 +443,7 @@ ${header(c)}
 ${body}
 </main>
 ${footer(c)}
+${cookieConsent || ''}
 ${c.proto
   // the prototype renders saved changes first, then loads the page scripts itself
   ? c.proto.foot(c, ['assets/js/site.js', 'assets/js/lang.js', ...scripts].map((s) => c.url(s)))
