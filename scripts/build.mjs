@@ -313,6 +313,56 @@ if (absPath) {
 // builds (robots.txt alone never keeps a URL out of the index). The sitemap only with the origin.
 await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n${absPath ? `\nSitemap: ${absPath('sitemap.xml')}\n` : ''}`);
 
+// llms.txt (https://llmstxt.org): a plain-language summary of the site for AI assistants and other
+// readers, production only. Built from the same data as the pages: no claim that the site lacks.
+if (absPath) {
+  const ct = site.contact || {};
+  const op = site.operator || {};
+  const shown = products.filter((p) => isVisible(p) && !p.placeholder);
+  const lines = [
+    `# ${site.name}`,
+    '',
+    `> ${site.name} (Vendo Plus) prodává použité a repasované prodejní automaty (vending): automaty na kávu a instantní nápoje, nápojové, spirálové a karuselové automaty, automaty na mražené zboží, mincovníky a platební terminály. Nabízí také servis, opravy a náhradní díly.`,
+    '',
+    `- ${site.business?.warrantyBeyondLaw || ''}`.trim(),
+    '- Ceny se uvádějí u jednotlivých automatů, nebo na dotaz; poptávka přes formulář je nezávazná. Web neumí online objednávku ani platbu.',
+    '- Web je v češtině; německá verze: ' + absPath('de/') + ', slovenská verze: ' + absPath('sk/'),
+    '',
+    '## Nabídka',
+    '',
+    `- [Všechny automaty](${absPath('automaty/')})`,
+    ...categories.map((cat) => `- [${cat.name}](${absPath(`automaty/${cat.slug}/`)})`),
+    '',
+    '## Automaty v nabídce',
+    '',
+    ...shown.map((p) => `- [${p.name}](${absPath(productPath(p))})${p.availability === 'Prodáno' ? ' (prodáno)' : ''}`),
+    '',
+    '## Služby',
+    '',
+    `- [Repasované automaty: jak probíhá repase](${absPath('repasovane-automaty/')})`,
+    `- [Servis a opravy](${absPath('servis/')})`,
+    `- [Náhradní díly](${absPath('nahradni-dily/')})`,
+    `- [Průvodce výběrem automatu](${absPath('pruvodce-vyberem/')})`,
+    `- [Realizace](${absPath('realizace/')})`,
+    '',
+    '## Kontakt',
+    '',
+    `- [Kontakt a poptávkový formulář](${absPath('kontakt/')})`,
+    ...(ct.phone ? [`- Telefon: ${ct.phone}`] : []),
+    ...(ct.email ? [`- E-mail: ${ct.email}`] : []),
+    ...(op.legalName ? [`- Provozovatel: ${op.legalName}${ct.companyId ? `, IČO ${ct.companyId}` : ''}`] : []),
+    '',
+    '## Optional',
+    '',
+    `- [Obchodní podmínky](${absPath('obchodni-podminky/')})`,
+    `- [Reklamace a odstoupení](${absPath('reklamace-a-odstoupeni/')})`,
+    ...(site.related?.url ? [`- [${site.related.name}](${site.related.url}): nové automaty od stejného provozovatele`] : []),
+    ...(site.catering?.url ? [`- [${site.catering.name}](${site.catering.url}): firemní stravování, výdej chlazených a mražených jídel`] : []),
+    '',
+  ].filter((l, k, a) => !(l === '' && a[k - 1] === ''));
+  await writeFile(join(out, 'llms.txt'), lines.join('\n'));
+}
+
 // Permanent server-side redirects (Netlify _redirects; Netlify keeps the query string). Earlier
 // German and Slovak addresses used the Czech slugs (/de/automaty/…); each goes straight to its
 // final address, never through another redirect. /cs/… is not a language prefix: it goes to the
