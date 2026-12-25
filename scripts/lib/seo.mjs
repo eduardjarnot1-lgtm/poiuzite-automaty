@@ -1,19 +1,40 @@
 import { productText } from './i18n.mjs';
 
 // One site identity on the production root homepage, not separate brands for /de/ and /sk/.
+// WebSite + Organization (the Vendoplus brand, run by a sole trader). Only facts stored in
+// site.json; no street address until it is confirmed which address is public premises.
 export function websiteIdentity(c) {
   if (!c.canonical || c.lang !== 'cs' || c.page.kind !== 'home') return null;
+  const op = c.site.operator || {};
+  const ct = c.site.contact || {};
+  const orgId = `${c.canonical}#organization`;
+  const organization = {
+    '@type': 'Organization',
+    '@id': orgId,
+    name: c.site.name,
+    alternateName: 'Vendo Plus',
+    url: c.canonical,
+    ...(c.site.tagline && { description: c.site.tagline }),
+    ...(ct.phone && { telephone: ct.phone }),
+    ...(ct.email && { email: ct.email }),
+    ...(ct.companyId && { identifier: { '@type': 'PropertyValue', propertyID: 'IČO', value: ct.companyId } }),
+    ...(op.vatId && { vatID: op.vatId }),
+    ...(op.legalName && { founder: { '@type': 'Person', '@id': `${c.canonical}#operator`, name: op.legalName } }),
+  };
   return {
     '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': `${c.canonical}#website`,
-    name: c.site.name,
-    alternateName: ['Vendo Plus', new URL(c.canonical).hostname],
-    url: c.canonical,
-    inLanguage: ['cs', 'de', 'sk'],
-    ...(c.site.operator?.legalName && {
-      publisher: { '@type': 'Person', '@id': `${c.canonical}#operator`, name: c.site.operator.legalName },
-    }),
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${c.canonical}#website`,
+        name: c.site.name,
+        alternateName: ['Vendo Plus', new URL(c.canonical).hostname],
+        url: c.canonical,
+        inLanguage: ['cs', 'de', 'sk'],
+        publisher: { '@id': orgId },
+      },
+      organization,
+    ],
   };
 }
 

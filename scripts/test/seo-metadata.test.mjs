@@ -11,12 +11,19 @@ const categories = load('categories');
 
 test('one truthful site identity is emitted on the production root, never previews or subdirectories', () => {
   const c = { site: load('site'), canonical: 'https://vendoplus.eu/', lang: 'cs', page: { kind: 'home' } };
-  const identity = websiteIdentity(c);
-  assert.equal(identity.name, 'Vendoplus');
-  assert.equal(identity.url, c.canonical);
-  assert.deepEqual(identity.alternateName, ['Vendo Plus', 'vendoplus.eu']);
-  assert.equal(identity.publisher['@type'], 'Person');
-  assert.equal(identity.publisher.name, c.site.operator.legalName);
+  const graph = websiteIdentity(c)['@graph'];
+  const site = graph.find((n) => n['@type'] === 'WebSite');
+  const org = graph.find((n) => n['@type'] === 'Organization');
+  assert.equal(site.name, 'Vendoplus');
+  assert.equal(site.url, c.canonical);
+  assert.deepEqual(site.alternateName, ['Vendo Plus', 'vendoplus.eu']);
+  assert.equal(site.publisher['@id'], org['@id']);
+  assert.equal(org.name, 'Vendoplus');
+  assert.equal(org.founder['@type'], 'Person');
+  assert.equal(org.founder.name, c.site.operator.legalName);
+  assert.equal(org.identifier.value, c.site.contact.companyId);
+  // no street address until it is confirmed which address is public premises
+  assert.equal(org.address, undefined);
   assert.equal(websiteIdentity({ ...c, canonical: null }), null);
   assert.equal(websiteIdentity({ ...c, lang: 'de', canonical: c.canonical + 'de/' }), null);
   assert.equal(websiteIdentity({ ...c, page: { kind: 'product' } }), null);
